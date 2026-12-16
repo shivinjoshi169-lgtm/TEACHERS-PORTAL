@@ -45,6 +45,8 @@
   .btn:disabled{opacity:.55;cursor:not-allowed}
   .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+  .btn-blue{background:var(--blue-bg);border-color:#BFDBFE;color:#1D4ED8}
+  .btn-blue:hover{background:#DBEAFE;border-color:#93C5FD}
   .btn-ghost{background:transparent;border-color:transparent}
   .btn-ghost:hover{background:var(--hover);border-color:transparent}
   .btn-danger{color:var(--red)}
@@ -200,6 +202,10 @@
   .imp-opt-btn .tag-l{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;background:var(--hover);font-weight:600;font-size:11.5px;flex:none}
   .imp-opt-btn.selected .tag-l{background:var(--green);color:#fff}
 
+  /* ---------- AI Prompt Box ---------- */
+  .prompt-box{background:#0F172A;color:#F8FAFC;font-family:var(--mono);font-size:12.5px;line-height:1.6;padding:16px;border-radius:var(--radius-sm);white-space:pre-wrap;word-break:break-word;max-height:46vh;overflow-y:auto;border:1px solid #334155;user-select:all}
+  .ai-helper-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--blue-bg);border:1px solid #BFDBFE;flex-wrap:wrap}
+
   /* ---------- Modal ---------- */
   .modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.42);display:flex;align-items:flex-start;justify-content:center;padding:5vh 16px 16px;overflow-y:auto;opacity:0;transition:opacity .16s}
   .modal.open{opacity:1}
@@ -322,7 +328,10 @@
             <h2 class="page-title">Tests</h2>
             <p class="page-desc">Create tests, add questions, and control when they are open to students.</p>
           </div>
-          <button id="newTestBtn" class="btn btn-primary">+ New test</button>
+          <div class="row">
+            <button id="globalAiPromptBtn" class="btn btn-blue">AI Paper Prompt</button>
+            <button id="newTestBtn" class="btn btn-primary">+ New test</button>
+          </div>
         </div>
         <div class="toolbar">
           <select id="testFilterStream" class="select" aria-label="Filter by stream">
@@ -344,6 +353,7 @@
           <div class="ri-actions">
             <button id="builderEdit" class="btn btn-sm">Edit test</button>
             <button id="builderResults" class="btn btn-sm">Results</button>
+            <button id="aiPromptBtn" class="btn btn-sm btn-blue">AI Paper Prompt</button>
             <button id="importDocxBtn" class="btn btn-sm">Import DOCX / Paste</button>
             <button id="addQuestionBtn" class="btn btn-sm btn-primary">+ Add question</button>
           </div>
@@ -368,7 +378,7 @@
             <div class="card-pad stack">
               <div class="field">
                 <label for="stuRoll">Roll number</label>
-                <input id="stuRoll" class="input mono" type="text" placeholder="e.g. 12S01" autocomplete="off" autocapitalize="characters" maxlength="30">
+                <input id="stuRoll" class="input mono" type="text" placeholder="e.g. 12101" autocomplete="off" autocapitalize="characters" maxlength="30">
               </div>
               <div class="field">
                 <label for="stuName">Student name <span class="muted">(optional)</span></label>
@@ -398,7 +408,7 @@
               </div>
               <div class="field">
                 <label for="bulkText">Roll numbers</label>
-                <textarea id="bulkText" class="textarea mono" rows="6" placeholder="12S01, Aarav Mehta&#10;12S02, Diya Sharma&#10;12S03&#10;— or —&#10;12S04, 12S05, 12S06"></textarea>
+                <textarea id="bulkText" class="textarea mono" rows="6" placeholder="12101, Aarav Mehta&#10;12102, Diya Sharma&#10;12103&#10;— or —&#10;12104, 12105, 12106"></textarea>
                 <span class="hint">One per line as <em>Roll, Name</em> (name optional), or a comma-separated list of roll numbers.</span>
               </div>
               <div id="bulkPreview" class="hint" hidden></div>
@@ -605,6 +615,28 @@
   </form>
 </div>
 
+<!-- Master AI Prompt Modal -->
+<div id="aiPromptModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="aiPromptTitle">
+  <div class="modal-card modal-lg">
+    <div class="modal-head">
+      <h3 id="aiPromptTitle">CBSE Class 12 — Master AI Question Generator Prompt</h3>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info">
+        <div>
+          <strong>How to use:</strong> Click <strong>Copy Prompt</strong> below and paste it into <strong>Gemini</strong> or <strong>ChatGPT</strong>. The AI will ask for your CBSE subject &amp; chapter, verify questions with you, ask for final approval, and generate both a <strong>.docx Word file</strong> and a <strong>1-click copy-paste block</strong> for this portal.
+        </div>
+      </div>
+      <div id="masterPromptText" class="prompt-box"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close>Close</button>
+      <button type="button" id="copyMasterPromptBtn" class="btn btn-primary">Copy Master Prompt</button>
+    </div>
+  </div>
+</div>
+
 <!-- DOCX / Paste Bulk Importer Modal -->
 <div id="importModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="impTitle">
   <div class="modal-card modal-xl">
@@ -615,6 +647,13 @@
     <div class="modal-body">
       <!-- Step A: Upload or Paste -->
       <div id="impSourceStep" class="stack">
+        <div class="ai-helper-strip">
+          <div style="font-size:13px;color:#1E3A8A">
+            <strong>Need AI to create the CBSE paper first?</strong> Copy our CBSE Master Prompt and paste it in Gemini / ChatGPT.
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="impOpenPromptBtn">Get AI Prompt</button>
+        </div>
+
         <input id="impDocxFile" class="file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
         <div class="dropzone" id="impDrop">
           <button type="button" class="btn btn-primary" id="impPickDocx">Upload .docx Word File</button>
@@ -622,9 +661,9 @@
         </div>
 
         <div class="field">
-          <label for="impRawText">Or paste questions directly from Word / PDF</label>
-          <textarea id="impRawText" class="textarea" rows="8" placeholder="Example format:&#10;1. What is the SI unit of electric charge?&#10;(A) Volt&#10;(B) Coulomb&#10;(C) Ampere&#10;(D) Ohm&#10;&#10;2. Which law gives the force between two point charges?&#10;A) Ohm's Law&#10;B) Faraday's Law&#10;C) Coulomb's Law&#10;D) Gauss's Law"></textarea>
-          <span class="hint">Supports formats like 1. / Q1. and (A) / A) / a. — If "Ans: B" is written below a question, it auto-selects too.</span>
+          <label for="impRawText">Or paste questions directly from Word / AI output</label>
+          <textarea id="impRawText" class="textarea" rows="8" placeholder="Example format:&#10;1. What is the SI unit of electric charge?&#10;(A) Volt&#10;(B) Coulomb&#10;(C) Ampere&#10;(D) Ohm&#10;Ans: B"></textarea>
+          <span class="hint">Supports formats like 1. / Q1. and (A) / A) / a. — If "Ans: B" is included, correct answers are auto-selected.</span>
         </div>
         <div id="impStep1Alert" class="alert" hidden></div>
       </div>
@@ -634,7 +673,7 @@
         <div class="row" style="justify-content:space-between">
           <div>
             <strong id="impCountLabel">0 questions detected</strong>
-            <div class="hint">Click the correct option (A, B, C, or D) for each question below.</div>
+            <div class="hint">Verify or click the correct option (A, B, C, or D) for each question below.</div>
           </div>
           <button type="button" class="btn btn-sm" id="impBackToSource">← Upload different file</button>
         </div>
@@ -718,6 +757,51 @@ const TARGET_IMAGE_BYTES = 250 * 1024;
 const MAX_IMAGE_DIMENSION = 1600;
 const LETTERS = ['A', 'B', 'C', 'D'];
 const MODE_LABELS = { 1: 'Typed', 2: 'Photo + options', 3: 'Full photo' };
+
+const MASTER_AI_PROMPT = `You are an expert CBSE Class 12 Senior Faculty & Board Exam Paper Setter for Vatsalya Public School. Your job is to help me create high-quality, 100% syllabus-aligned CBSE Class 12 Multiple Choice Questions (MCQs) ready for our online assessment portal.
+
+Follow this exact 4-step workflow strictly — DO NOT skip steps or generate questions before asking me first:
+
+STEP 1 — ASK DETAILS FIRST:
+Greet me briefly and ask me these 4 questions in one clean message:
+1. Subject (Class 12 Science: Physics / Chemistry / Maths OR Class 12 Commerce: Economics / Accounts / Business Studies)
+2. Chapter(s) or Specific Topics to cover
+3. Total number of MCQs required (e.g., 10, 15, 20, 30)
+4. Question Mix / Difficulty (e.g., Standard Board Level, Competency-Based / Application MCQs, Assertion-Reasoning, or Numerical-heavy)
+
+STEP 2 — GENERATE & REVIEW WITH TEACHER:
+Once I reply with the details:
+- Strictly follow the latest CBSE Class 12 NCERT curriculum, terminology, SI units, and CBSE Board Exam marking standards. Ensure zero out-of-syllabus questions and zero ambiguous options.
+- Present all questions clearly numbered (1, 2, 3...) along with Options (A), (B), (C), (D), the Correct Answer, and a 1-line CBSE Marking Scheme explanation so I can verify accuracy.
+- At the end of the list, ask me: "Please review all questions above. Let me know if you want to edit, replace, or adjust the difficulty of any question — or reply 'APPROVED' for final generation."
+
+STEP 3 — HANDLE EDITS (IF ANY):
+If I ask to change or replace any question, update it immediately and ask for final approval again.
+
+STEP 4 — FINAL OUTPUT (ONLY AFTER I SAY "APPROVED"):
+Once I give final approval, provide BOTH of the following deliverables in your response:
+
+DELIVERABLE A — DOWNLOADABLE WORD (.DOCX) FILE:
+Generate and provide a clean, downloadable Microsoft Word (.docx) file containing the formatted CBSE Class 12 Question Paper (Header: Vatsalya Public School — Class 12 Assessment) with a separate Answer Key table at the end.
+
+DELIVERABLE B — PORTAL COPY-PASTE CODE BLOCK:
+Provide a plain-text code block containing ALL approved questions with their exact correct answers in this strict format (no extra commentary, no explanations, no bold markers inside the code block) so I can directly paste it into the VPS Test Portal:
+
+1. Question text here
+(A) Option A text
+(B) Option B text
+(C) Option C text
+(D) Option D text
+Ans: B
+
+2. Next question text here
+(A) Option A text
+(B) Option B text
+(C) Option C text
+(D) Option D text
+Ans: D
+
+Start now with STEP 1 and ask me the 4 questions.`;
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -867,6 +951,39 @@ document.addEventListener('keydown', e => {
   if (open.length) closeModal(open[open.length - 1].id);
 });
 function openZoom(url) { $('#zoomImg').src = url; openModal('zoomModal'); }
+
+/* ---------------------------- Master AI Prompt Modal ---------------------------- */
+function openAiPromptModal() {
+  $('#masterPromptText').textContent = MASTER_AI_PROMPT;
+  const copyBtn = $('#copyMasterPromptBtn');
+  copyBtn.textContent = 'Copy Master Prompt';
+  openModal('aiPromptModal');
+}
+$('#globalAiPromptBtn').addEventListener('click', openAiPromptModal);
+$('#aiPromptBtn').addEventListener('click', openAiPromptModal);
+$('#impOpenPromptBtn').addEventListener('click', () => {
+  closeModal('importModal');
+  openAiPromptModal();
+});
+$('#copyMasterPromptBtn').addEventListener('click', async () => {
+  const btn = $('#copyMasterPromptBtn');
+  try {
+    await navigator.clipboard.writeText(MASTER_AI_PROMPT);
+    btn.textContent = 'Copied! Paste in Gemini / ChatGPT ✓';
+    toast('Master Prompt copied to clipboard', 'success');
+    setTimeout(() => { btn.textContent = 'Copy Master Prompt'; }, 3000);
+  } catch (_) {
+    // Fallback selection
+    const range = document.createRange();
+    range.selectNodeContents($('#masterPromptText'));
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    btn.textContent = 'Copied! ✓';
+    toast('Master Prompt copied', 'success');
+  }
+});
 
 /* ---------------------------- Auth ---------------------------- */
 let loadedForUser = null;
@@ -1210,7 +1327,7 @@ function questionMode(q) {
 function renderQuestions() {
   const box = $('#questionsList');
   if (!state.questions.length) {
-    box.innerHTML = `<div class="card empty"><h3>No questions yet</h3><p>Import a Word (.docx) file or add questions one by one.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-qact="import">Import DOCX / Paste</button><button class="btn btn-primary" data-qact="add">+ Add question</button></div></div>`;
+    box.innerHTML = `<div class="card empty"><h3>No questions yet</h3><p>Use the AI Paper Prompt to generate a CBSE test, import a Word (.docx) file, or add questions manually.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-blue" data-qact="prompt">AI Paper Prompt</button><button class="btn" data-qact="import">Import DOCX / Paste</button><button class="btn btn-primary" data-qact="add">+ Add question</button></div></div>`;
     return;
   }
   box.innerHTML = state.questions.map((q, i) => {
@@ -1236,12 +1353,13 @@ function renderQuestions() {
       ${q.question_text ? `<div class="q-text">${esc(q.question_text)}</div>` : ''}
       <div class="opt-grid">${opts}</div>
     </article>`;
-  }).join('') + `<div class="row"><button class="btn" data-qact="add">+ Add another question</button><button class="btn" data-qact="import">Import DOCX / Paste</button></div>`;
+  }).join('') + `<div class="row"><button class="btn" data-qact="add">+ Add another question</button><button class="btn" data-qact="import">Import DOCX / Paste</button><button class="btn btn-blue" data-qact="prompt">AI Paper Prompt</button></div>`;
 }
 $('#questionsList').addEventListener('click', e => {
   const b = e.target.closest('[data-qact]'); if (!b) return;
   if (b.dataset.qact === 'add') { openQuestionModal(null); return; }
   if (b.dataset.qact === 'import') { openImportModal(); return; }
+  if (b.dataset.qact === 'prompt') { openAiPromptModal(); return; }
   const q = state.questions.find(x => x.id === b.dataset.id); if (!q) return;
   if (b.dataset.qact === 'edit') openQuestionModal(q);
   if (b.dataset.qact === 'delete') deleteQuestion(q);
@@ -1292,20 +1410,15 @@ $('#impDocxFile').addEventListener('change', async e => {
   }
 });
 
-// Smart parser: handles 1. / Q1. / (A) / A) / a. and optional "Ans: B"
 function parseMcqBlock(rawText) {
   const lines = rawText.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
   const questions = [];
   let cur = null;
   let lastOpt = null;
 
-  // Match option start like "(A) text", "A) text", "A. text", "[A] text"
   const optStartRe = /^(?:[\(\[]?\s*([A-Da-d])\s*[\)\].:-])\s*(.+)$/;
-  // Match inline options on one line like "(A) foo  (B) bar  (C) baz  (D) qux"
   const inlineOptRe = /[\(\[]?([A-Da-d])[\)\].]\s*([^()[\]]+?)(?=\s+[\(\[]?[B-Db-d][\)\].]|\s*$)/g;
-  // Match answer line like "Ans: B", "Answer - C", "Correct: (A)"
   const ansRe = /^(?:ans(?:wer)?|correct(?:\s*answer|\s*option)?)\s*[:=\-]\s*[\(\[]?\s*([A-Da-d])\s*[\)\]]?\.?$/i;
-  // Match question number prefix like "1.", "Q1.", "Q.1)", "12)"
   const qNumRe = /^(?:Q(?:uestion)?\s*\.?\s*)?\d+\s*[\).:-]\s*(.+)$/i;
 
   function pushCurrent() {
@@ -1318,14 +1431,12 @@ function parseMcqBlock(rawText) {
   }
 
   for (const line of lines) {
-    // 1. Check Answer key line
     const ansMatch = line.match(ansRe);
     if (ansMatch && cur) {
       cur.correct = ansMatch[1].toUpperCase();
       continue;
     }
 
-    // 2. Check inline A, B, C, D on single line
     if (cur && /\(?A\)?[\).]\s*.+\(?B\)?[\).]\s*/i.test(line)) {
       let m;
       inlineOptRe.lastIndex = 0;
@@ -1339,17 +1450,14 @@ function parseMcqBlock(rawText) {
       if (matchedAny) continue;
     }
 
-    // 3. Check single option line
     const optMatch = line.match(optStartRe);
     if (optMatch && cur) {
       const L = optMatch[1].toUpperCase();
-      // Avoid confusing question "1." with option; only A-D match here
       cur[L] = optMatch[2].trim();
       lastOpt = L;
       continue;
     }
 
-    // 4. Check new numbered question
     const qMatch = line.match(qNumRe);
     if (qMatch) {
       pushCurrent();
@@ -1357,14 +1465,12 @@ function parseMcqBlock(rawText) {
       continue;
     }
 
-    // 5. If we already have all 4 options and an unnumbered line appears, start a new question
     if (cur && cur.A && cur.B && cur.C && cur.D) {
       pushCurrent();
       cur = { question_text: line, A: '', B: '', C: '', D: '', correct: '' };
       continue;
     }
 
-    // 6. Continuation line
     if (!cur) {
       cur = { question_text: line, A: '', B: '', C: '', D: '', correct: '' };
     } else if (lastOpt) {
@@ -2087,7 +2193,7 @@ $('#resExport').addEventListener('click', () => {
   sortedResults(state.results, 'roll').forEach((r, i) => rows.push([
     i + 1, r.roll_number, r.student_name, r.score, r.total_questions, pct(r.score, r.total_questions) + '%', fmtDateTime(r.submitted_at)
   ]));
-  const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+  const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
