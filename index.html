@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Vatsalya Public School — Faculty Portal</title>
+<title>Vatsalya Public School — Admin &amp; Faculty Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
   .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .stack{display:flex;flex-direction:column;gap:14px}
 
-  /* ---------- Buttons ---------- */
+  /* Buttons */
   .btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card);color:var(--text);font:500 13.5px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
   .btn:hover{background:var(--hover);border-color:var(--border-strong)}
   .btn:focus-visible,.input:focus-visible,.select:focus-visible,.textarea:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.18);border-color:var(--blue)}
@@ -47,8 +47,8 @@
   .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
   .btn-blue{background:var(--blue-bg);border-color:#BFDBFE;color:#1D4ED8}
   .btn-blue:hover{background:#DBEAFE;border-color:#93C5FD}
-  .btn-ghost{background:transparent;border-color:transparent}
-  .btn-ghost:hover{background:var(--hover);border-color:transparent}
+  .btn-amber{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber)}
+  .btn-amber:hover{background:#FEF3C7}
   .btn-danger{color:var(--red)}
   .btn-danger:hover{background:var(--red-bg);border-color:var(--red-border)}
   .btn-danger-solid{background:var(--red);border-color:var(--red);color:#fff}
@@ -58,7 +58,7 @@
   .spinner{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:spin .7s linear infinite;flex:none}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* ---------- Forms ---------- */
+  /* Forms */
   .field{display:flex;flex-direction:column;gap:6px;min-width:0}
   .field > label,.label{font-size:12.5px;font-weight:500;color:var(--text)}
   .label .muted,.field > label .muted{font-weight:400}
@@ -69,6 +69,7 @@
   .hint{font-size:12px;color:var(--muted)}
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 
   .seg{display:inline-flex;padding:3px;background:var(--hover);border:1px solid var(--border);border-radius:9px;gap:2px;flex-wrap:wrap}
   .seg button{appearance:none;border:0;background:transparent;padding:7px 12px;border-radius:6px;font:500 13px var(--font);color:var(--muted);cursor:pointer;transition:all .15s}
@@ -89,9 +90,8 @@
   .letter-pick span{display:flex;align-items:center;justify-content:center;height:40px;border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;background:#fff;transition:all .15s}
   .letter-pick label:hover span{border-color:var(--border-strong)}
   .letter-pick input:checked + span{background:var(--green-bg);border-color:var(--green);color:var(--green)}
-  .letter-pick input:focus-visible + span{box-shadow:0 0 0 3px rgba(37,99,235,.18)}
 
-  /* ---------- Alerts / badges ---------- */
+  /* Alerts & badges */
   .alert{padding:10px 12px;border-radius:var(--radius-sm);font-size:13px;border:1px solid;display:flex;gap:8px;align-items:flex-start;line-height:1.45}
   .alert-error{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
   .alert-success{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
@@ -101,27 +101,25 @@
   .badge-green{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
   .badge-red{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
   .badge-amber{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber)}
+  .badge-blue{background:var(--blue-bg);border-color:#BFDBFE;color:#1D4ED8}
   .badge-gray{background:var(--hover);color:var(--muted)}
   .badge-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 
-  /* ---------- Layout ---------- */
-  .config-banner{background:var(--amber-bg);border-bottom:1px solid var(--amber-border);color:var(--amber);padding:12px 20px;font-size:13px;text-align:center}
-  .config-banner code{background:#fff;border:1px solid var(--amber-border);padding:1px 6px;border-radius:5px;font-family:var(--mono);font-size:12px}
-  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
-  .topbar-inner{max-width:1120px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:14px}
+  /* Layout */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:14px}
   .brand{display:flex;align-items:center;gap:11px;min-width:0}
-  .brand-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:-.02em;flex:none}
-  .brand-text{min-width:0}
-  .brand-name{font-weight:600;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+  .brand-name{font-weight:600;font-size:14.5px;white-space:nowrap}
+  .brand-sub{font-size:12px;color:var(--muted);white-space:nowrap}
   .user-chip{font-size:12.5px;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tabs-wrap{border-top:1px solid var(--border);background:#fff}
-  .tabs{max-width:1120px;margin:0 auto;padding:0 14px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .tabs{max-width:1180px;margin:0 auto;padding:0 14px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{appearance:none;border:0;background:transparent;padding:12px 12px 11px;font:500 13.5px var(--font);color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+  .tab{appearance:none;border:0;background:transparent;padding:12px 14px 11px;font:500 13.5px var(--font);color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
   .tab:hover{color:var(--text)}
   .tab.active{color:var(--text);border-bottom-color:var(--accent)}
-  main{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+  main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
   .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
   .page-title{font-size:22px;font-weight:600;letter-spacing:-.02em}
   .page-desc{color:var(--muted);margin-top:3px;font-size:13.5px}
@@ -130,11 +128,11 @@
   .card-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .card-title{font-size:14.5px;font-weight:600}
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-  .toolbar .input,.toolbar .select{width:auto;min-width:150px;flex:1 1 150px}
+  .toolbar .input,.toolbar .select{width:auto;min-width:140px;flex:1 1 140px}
   .toolbar .search{flex:2 1 220px}
-  .students-layout{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 
-  /* ---------- Lists ---------- */
+  /* Lists & Tables */
   .list{display:flex;flex-direction:column}
   .row-item{display:flex;gap:16px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border)}
   .row-item:last-child{border-bottom:0}
@@ -144,18 +142,16 @@
   .ri-meta{color:var(--muted);font-size:12.5px;margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 10px}
   .ri-meta span+span::before{content:"·";margin-right:10px;color:var(--subtle)}
   .ri-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-  .empty{padding:44px 20px;text-align:center;color:var(--muted)}
+  .empty{padding:40px 20px;text-align:center;color:var(--muted)}
   .empty h3{color:var(--text);font-size:15px;margin-bottom:4px}
-  .empty .btn{margin-top:14px}
   .loading{padding:36px;display:flex;justify-content:center;align-items:center;gap:10px;color:var(--muted)}
 
   .table-wrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
   th{font-weight:500;font-size:12px;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);background:#FBFCFD;white-space:nowrap}
-  td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+  td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:hover td{background:#FCFDFE}
-  td .btn+.btn{margin-left:4px}
 
   .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
   .stat{padding:14px 16px}
@@ -164,7 +160,7 @@
   .pct-bar{display:inline-block;width:54px;height:5px;border-radius:9px;background:var(--hover);vertical-align:middle;margin-left:8px;overflow:hidden}
   .pct-bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
 
-  /* ---------- Builder ---------- */
+  /* Builder */
   .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;background:none;border:0;padding:0;cursor:pointer;font-family:var(--font);margin-bottom:12px}
   .back-link:hover{color:var(--text)}
   .builder-head{padding:18px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
@@ -191,28 +187,26 @@
   .preview-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);flex-wrap:wrap}
   .file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
-  /* ---------- DOCX Importer Preview ---------- */
-  .imp-list{display:flex;flex-direction:column;gap:12px;max-height:54vh;overflow-y:auto;padding-right:4px}
+  /* Importer */
+  .imp-list{display:flex;flex-direction:column;gap:12px;max-height:52vh;overflow-y:auto;padding-right:4px}
   .imp-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;background:#FBFCFD;display:flex;flex-direction:column;gap:10px}
   .imp-card.missing-ans{border-color:var(--amber-border);background:var(--amber-bg)}
   .imp-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .imp-opt-btn{appearance:none;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:7px;background:#fff;text-align:left;cursor:pointer;font:400 13px var(--font);color:var(--text);transition:all .12s}
-  .imp-opt-btn:hover{border-color:var(--border-strong)}
+  .imp-opt-btn{appearance:none;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:7px;background:#fff;text-align:left;cursor:pointer;font:400 13px var(--font);color:var(--text)}
   .imp-opt-btn.selected{border-color:var(--green);background:var(--green-bg);color:var(--green);font-weight:500}
   .imp-opt-btn .tag-l{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;background:var(--hover);font-weight:600;font-size:11.5px;flex:none}
   .imp-opt-btn.selected .tag-l{background:var(--green);color:#fff}
 
-  /* ---------- AI Prompt Box ---------- */
   .prompt-box{background:#0F172A;color:#F8FAFC;font-family:var(--mono);font-size:12.5px;line-height:1.6;padding:16px;border-radius:var(--radius-sm);white-space:pre-wrap;word-break:break-word;max-height:46vh;overflow-y:auto;border:1px solid #334155;user-select:all}
   .ai-helper-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--blue-bg);border:1px solid #BFDBFE;flex-wrap:wrap}
 
-  /* ---------- Modal ---------- */
-  .modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.42);display:flex;align-items:flex-start;justify-content:center;padding:5vh 16px 16px;overflow-y:auto;opacity:0;transition:opacity .16s}
+  /* Modal */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.42);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px 16px;overflow-y:auto;opacity:0;transition:opacity .16s}
   .modal.open{opacity:1}
   .modal-card{background:#fff;border-radius:14px;box-shadow:var(--shadow-lg);width:100%;max-width:520px;transform:translateY(8px) scale(.99);transition:transform .18s;margin-bottom:5vh}
   .modal.open .modal-card{transform:none}
   .modal-lg{max-width:680px}
-  .modal-xl{max-width:780px}
+  .modal-xl{max-width:820px}
   .modal-sm{max-width:420px}
   .modal-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--border)}
   .modal-head h3{font-size:15.5px;flex:1}
@@ -224,18 +218,16 @@
   .zoom-stage{position:relative;width:100%;min-height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;padding:56px 12px 24px}
   .zoom-stage img{max-width:100%;height:auto;background:#fff;border-radius:6px}
   .zoom-close{position:fixed;top:12px;right:12px;background:#fff;color:var(--text)}
-  .zoom-close:hover{background:#fff}
 
-  /* ---------- Login ---------- */
+  /* Login */
   .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
   .login-card{width:100%;max-width:380px}
   .login-brand{text-align:center;margin-bottom:22px}
   .login-brand .brand-mark{width:44px;height:44px;border-radius:12px;font-size:19px;margin:0 auto 14px}
-  .login-brand h1{font-size:19px;letter-spacing:-.02em}
+  .login-brand h1{font-size:19px}
   .login-brand p{color:var(--muted);font-size:13px;margin-top:4px}
-  .login-foot{text-align:center;font-size:12px;color:var(--subtle);margin-top:18px}
 
-  /* ---------- Toasts ---------- */
+  /* Toasts */
   .toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;width:calc(100% - 32px);max-width:440px;pointer-events:none}
   .toast{background:var(--accent);color:#fff;padding:10px 14px;border-radius:9px;font-size:13px;box-shadow:var(--shadow-lg);pointer-events:auto;animation:toastIn .2s ease;display:flex;gap:8px;align-items:center}
   .toast.success::before{content:"✓";font-weight:700;color:#86EFAC}
@@ -243,33 +235,23 @@
   .toast.error::before{content:"!";font-weight:700;color:#FCA5A5}
   @keyframes toastIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  /* ---------- Responsive ---------- */
   @media (max-width:900px){
-    .students-layout{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
     .stats{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:640px){
     main{padding:20px 14px 80px}
-    .topbar-inner{padding:0 14px}
-    .user-chip{display:none}
+    .user-chip,.hide-sm{display:none}
     .row-item{flex-direction:column;align-items:stretch;gap:12px}
     .ri-actions{justify-content:flex-start}
-    .opt-grid,.imp-opts{grid-template-columns:1fr}
-    .grid-2,.grid-3{grid-template-columns:1fr}
-    .hide-sm{display:none}
+    .opt-grid,.imp-opts,.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
     .modal{padding:0;align-items:flex-end}
     .modal-card{border-radius:16px 16px 0 0;margin-bottom:0;max-height:94vh;display:flex;flex-direction:column}
     .modal-body{overflow-y:auto}
-    .page-title{font-size:19px}
-    .toolbar .input,.toolbar .select{min-width:0;flex:1 1 100%}
   }
 </style>
 </head>
 <body>
-
-<div id="configBanner" class="config-banner" hidden>
-  <strong>Setup needed:</strong> open <code>teacher.html</code> and replace <code>YOUR_SUPABASE_URL</code> and <code>YOUR_SUPABASE_ANON_KEY</code> at the top of the script with your Supabase project values.
-</div>
 
 <!-- =================== LOGIN =================== -->
 <section id="loginView" class="login-wrap">
@@ -277,12 +259,12 @@
     <div class="login-brand">
       <div class="brand-mark">V</div>
       <h1>Vatsalya Public School</h1>
-      <p>VPS Test · Faculty Portal · Class 12</p>
+      <p>Admin &amp; Faculty Portal</p>
     </div>
     <form id="loginForm" class="card card-pad stack" novalidate>
       <div class="field">
         <label for="loginEmail">Email</label>
-        <input id="loginEmail" class="input" type="email" autocomplete="username" placeholder="teacher@school.edu" required>
+        <input id="loginEmail" class="input" type="email" autocomplete="username" placeholder="teacher@gmail.com" required>
       </div>
       <div class="field">
         <label for="loginPassword">Password</label>
@@ -291,7 +273,6 @@
       <div id="loginAlert" class="alert" hidden></div>
       <button id="loginBtn" class="btn btn-primary btn-block" type="submit" style="height:40px">Sign in</button>
     </form>
-    <p class="login-foot">Accounts are created by the school administrator.</p>
   </div>
 </section>
 
@@ -301,9 +282,9 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark">V</div>
-        <div class="brand-text">
+        <div>
           <div class="brand-name">Vatsalya Public School</div>
-          <div class="brand-sub">VPS Test · Faculty Portal</div>
+          <div class="brand-sub">Admin &amp; Faculty Portal</div>
         </div>
       </div>
       <div class="spacer"></div>
@@ -314,6 +295,7 @@
       <nav class="tabs" role="tablist">
         <button class="tab active" data-tab="tests" role="tab">Tests</button>
         <button class="tab" data-tab="students" role="tab">Students</button>
+        <button class="tab" data-tab="classes" role="tab">Classes &amp; Subjects</button>
         <button class="tab" data-tab="results" role="tab">Results</button>
       </nav>
     </div>
@@ -326,7 +308,7 @@
         <div class="page-head">
           <div>
             <h2 class="page-title">Tests</h2>
-            <p class="page-desc">Create tests, add questions, and control when they are open to students.</p>
+            <p class="page-desc">Create tests for any class &amp; subject, add questions, and control availability.</p>
           </div>
           <div class="row">
             <button id="globalAiPromptBtn" class="btn btn-blue">AI Paper Prompt</button>
@@ -334,11 +316,8 @@
           </div>
         </div>
         <div class="toolbar">
-          <select id="testFilterStream" class="select" aria-label="Filter by stream">
-            <option value="">All streams</option>
-            <option>Science</option>
-            <option>Commerce</option>
-          </select>
+          <select id="testFilterClass" class="select" aria-label="Filter by class"></select>
+          <select id="testFilterStream" class="select" aria-label="Filter by stream"></select>
           <select id="testFilterSubject" class="select" aria-label="Filter by subject"></select>
           <input id="testSearch" class="input search" type="search" placeholder="Search tests by title…">
         </div>
@@ -368,76 +347,123 @@
       <div class="page-head">
         <div>
           <h2 class="page-title">Students</h2>
-          <p class="page-desc">Only roll numbers registered here can start a test.</p>
+          <p class="page-desc">Manage roll numbers, scholar numbers, classes, and student passwords.</p>
+        </div>
+        <div class="row">
+          <button id="openCsvPromptBtn" class="btn btn-blue">AI CSV Format Prompt</button>
+          <button id="openCsvImportBtn" class="btn">Import CSV</button>
+          <button id="openAddStudentBtn" class="btn btn-primary">+ Add student</button>
         </div>
       </div>
-      <div class="students-layout">
-        <div class="stack">
-          <form id="studentForm" class="card" novalidate>
-            <div class="card-head"><h3 class="card-title">Add a student</h3></div>
-            <div class="card-pad stack">
-              <div class="field">
-                <label for="stuRoll">Roll number</label>
-                <input id="stuRoll" class="input mono" type="text" placeholder="e.g. 12101" autocomplete="off" autocapitalize="characters" maxlength="30">
-              </div>
-              <div class="field">
-                <label for="stuName">Student name <span class="muted">(optional)</span></label>
-                <input id="stuName" class="input" type="text" placeholder="Full name" maxlength="120">
-              </div>
-              <div class="field">
-                <span class="label">Stream</span>
-                <div class="seg seg-block" id="stuStreamSeg">
-                  <button type="button" data-value="Science" aria-pressed="true">Science</button>
-                  <button type="button" data-value="Commerce" aria-pressed="false">Commerce</button>
-                </div>
-              </div>
-              <div id="studentFormAlert" class="alert" hidden></div>
-              <button id="studentAddBtn" class="btn btn-primary" type="submit">Add student</button>
-            </div>
-          </form>
 
-          <form id="bulkForm" class="card" novalidate>
-            <div class="card-head"><h3 class="card-title">Bulk add</h3></div>
-            <div class="card-pad stack">
-              <div class="field">
-                <span class="label">Stream for all</span>
-                <div class="seg seg-block" id="bulkStreamSeg">
-                  <button type="button" data-value="Science" aria-pressed="true">Science</button>
-                  <button type="button" data-value="Commerce" aria-pressed="false">Commerce</button>
-                </div>
-              </div>
-              <div class="field">
-                <label for="bulkText">Roll numbers</label>
-                <textarea id="bulkText" class="textarea mono" rows="6" placeholder="12101, Aarav Mehta&#10;12102, Diya Sharma&#10;12103&#10;— or —&#10;12104, 12105, 12106"></textarea>
-                <span class="hint">One per line as <em>Roll, Name</em> (name optional), or a comma-separated list of roll numbers.</span>
-              </div>
-              <div id="bulkPreview" class="hint" hidden></div>
-              <div id="bulkAlert" class="alert" hidden></div>
-              <button id="bulkAddBtn" class="btn btn-primary" type="submit">Add all</button>
-            </div>
-          </form>
+      <div class="toolbar">
+        <select id="stuFilterClass" class="select" aria-label="Filter by class"></select>
+        <select id="stuFilterStream" class="select" aria-label="Filter by stream"></select>
+        <select id="stuFilterReg" class="select" aria-label="Filter by registration status">
+          <option value="">All statuses</option>
+          <option value="yes">Registered</option>
+          <option value="no">Not registered</option>
+        </select>
+        <input id="stuSearch" class="input search" type="search" placeholder="Search roll no, scholar no, or name…">
+      </div>
+      <div id="studentsAlert" class="alert" hidden style="margin-bottom:14px"></div>
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">Registered Students</h3>
+          <span id="studentsCount" class="badge badge-gray">0</span>
         </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Scholar No</th>
+                <th>Student Name</th>
+                <th>Class / Sec</th>
+                <th>Stream</th>
+                <th>Account</th>
+                <th class="right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
+    <!-- ============ CLASSES & SUBJECTS ============ -->
+    <section id="panel-classes" class="panel" hidden>
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">Classes &amp; Subjects</h2>
+          <p class="page-desc">Add new classes, sections, streams (e.g. 10th, 11th, 12th) and manage their subjects dynamically.</p>
+        </div>
+      </div>
+      <div id="classesAlert" class="alert" hidden style="margin-bottom:14px"></div>
+
+      <div class="two-col">
+        <!-- Classes Manager -->
         <div class="card">
           <div class="card-head">
-            <h3 class="card-title">Registered roll numbers</h3>
-            <span id="studentsCount" class="badge badge-gray">0</span>
+            <h3 class="card-title">Classes &amp; Sections</h3>
+            <span id="classesCount" class="badge badge-gray">0</span>
           </div>
-          <div class="card-pad" style="padding-bottom:0">
-            <div class="toolbar" style="margin-bottom:12px">
-              <input id="stuSearch" class="input search" type="search" placeholder="Search roll number or name…">
-              <select id="stuFilterStream" class="select" aria-label="Filter by stream">
-                <option value="">All streams</option>
-                <option>Science</option>
-                <option>Commerce</option>
-              </select>
+          <form id="addClassForm" class="card-pad" style="border-bottom:1px solid var(--border)" novalidate>
+            <div class="grid-2" style="margin-bottom:10px">
+              <div class="field">
+                <label for="clsName">Class Name</label>
+                <input id="clsName" class="input" placeholder="e.g. 10th, 11th, 12th" required>
+              </div>
+              <div class="field">
+                <label for="clsSec">Section</label>
+                <input id="clsSec" class="input" placeholder="e.g. A, B, C" maxlength="5" required>
+              </div>
+              <div class="field">
+                <label for="clsStream">Stream / Label</label>
+                <input id="clsStream" class="input" placeholder="e.g. Science, General, Arts" required>
+              </div>
+              <div class="field">
+                <label for="clsPrefix">Roll Prefix <span class="muted">(optional)</span></label>
+                <input id="clsPrefix" class="input mono" placeholder="e.g. 101, 121">
+              </div>
             </div>
-            <div id="studentsAlert" class="alert" hidden style="margin-bottom:12px"></div>
-          </div>
+            <button id="addClassBtn" class="btn btn-primary btn-sm" type="submit">+ Add Class / Section</button>
+          </form>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Roll number</th><th>Name</th><th>Stream</th><th class="hide-sm">Added</th><th class="right">Actions</th></tr></thead>
-              <tbody id="studentsBody"></tbody>
+              <thead><tr><th>Class</th><th>Sec</th><th>Stream</th><th>Prefix</th><th class="right">Action</th></tr></thead>
+              <tbody id="classesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Subjects Manager -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Subjects by Class &amp; Stream</h3>
+            <span id="subjectsCount" class="badge badge-gray">0</span>
+          </div>
+          <form id="addSubjectForm" class="card-pad" style="border-bottom:1px solid var(--border)" novalidate>
+            <div class="grid-3" style="margin-bottom:10px">
+              <div class="field">
+                <label for="subClass">Class</label>
+                <select id="subClass" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="subStream">Stream</label>
+                <select id="subStream" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="subName">Subject Name</label>
+                <input id="subName" class="input" placeholder="e.g. Biology, Hindi" required>
+              </div>
+            </div>
+            <button id="addSubjectBtn" class="btn btn-primary btn-sm" type="submit">+ Add Subject</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Class</th><th>Stream</th><th>Subject</th><th class="right">Action</th></tr></thead>
+              <tbody id="subjectsBody"></tbody>
             </table>
           </div>
         </div>
@@ -452,7 +478,7 @@
           <p id="resMeta" class="page-desc">Choose a test to see who has submitted.</p>
         </div>
         <div class="row">
-          <button id="resRecalc" class="btn btn-sm" disabled title="Re-score every submission using the current answer key">Recalculate scores</button>
+          <button id="resRecalc" class="btn btn-sm" disabled>Recalculate scores</button>
           <button id="resExport" class="btn btn-sm btn-primary" disabled>Export CSV</button>
         </div>
       </div>
@@ -464,7 +490,7 @@
           <option value="score">Sort: Highest score</option>
           <option value="latest">Sort: Latest submitted</option>
         </select>
-        <button id="resRefresh" class="btn" title="Refresh">Refresh</button>
+        <button id="resRefresh" class="btn">Refresh</button>
       </div>
       <div id="resAlert" class="alert" hidden style="margin-bottom:14px"></div>
       <div id="resStats" class="stats" hidden></div>
@@ -483,45 +509,31 @@
 <!-- =================== MODALS =================== -->
 
 <!-- Test create / edit -->
-<div id="testModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="testModalTitle">
+<div id="testModal" class="modal" hidden role="dialog" aria-modal="true">
   <form id="testForm" class="modal-card" novalidate>
     <div class="modal-head">
       <h3 id="testModalTitle">Create a new test</h3>
       <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
     </div>
     <div class="modal-body">
-      <div class="grid-2">
-        <div class="field">
-          <label for="tmStream">Stream</label>
-          <select id="tmStream" class="select">
-            <option>Science</option>
-            <option>Commerce</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="tmSubject">Subject</label>
-          <select id="tmSubject" class="select"></select>
-        </div>
+      <div class="grid-3">
+        <div class="field"><label for="tmClass">Class</label><select id="tmClass" class="select"></select></div>
+        <div class="field"><label for="tmStream">Stream</label><select id="tmStream" class="select"></select></div>
+        <div class="field"><label for="tmSubject">Subject</label><select id="tmSubject" class="select"></select></div>
       </div>
       <div class="field">
         <label for="tmTitle">Test title</label>
-        <input id="tmTitle" class="input" type="text" maxlength="150" placeholder="e.g. Unit Test 3 — Electrostatics">
+        <input id="tmTitle" class="input" type="text" maxlength="150" placeholder="e.g. Unit Test 1 — Electrostatics">
       </div>
       <div class="field">
         <label for="tmDuration">Duration <span class="muted">(minutes, optional)</span></label>
-        <input id="tmDuration" class="input" type="number" min="1" max="600" step="1" inputmode="numeric" placeholder="Leave empty for no time limit">
+        <input id="tmDuration" class="input" type="number" min="1" max="600" placeholder="Leave empty for no time limit">
       </div>
       <div class="field">
         <span class="label">Availability</span>
         <div class="stack" style="gap:8px">
-          <label class="radio-card">
-            <input type="radio" name="validity" value="permanent" checked>
-            <div><strong>Always active</strong><span>Permanent — never expires. Pause it any time.</span></div>
-          </label>
-          <label class="radio-card">
-            <input type="radio" name="validity" value="deadline">
-            <div><strong>Open until a deadline</strong><span>Closes automatically at the chosen date and time.</span></div>
-          </label>
+          <label class="radio-card"><input type="radio" name="validity" value="permanent" checked><div><strong>Always active</strong><span>Permanent — pause any time.</span></div></label>
+          <label class="radio-card"><input type="radio" name="validity" value="deadline"><div><strong>Open until a deadline</strong><span>Closes automatically at chosen date &amp; time.</span></div></label>
         </div>
       </div>
       <div id="tmDeadlineWrap" class="field" hidden>
@@ -531,7 +543,6 @@
           <button type="button" class="btn btn-sm" data-days="7">1 Week</button>
         </div>
         <input id="tmDeadline" class="input" type="datetime-local">
-        <span id="tmDeadlineHint" class="hint"></span>
       </div>
       <div id="testModalAlert" class="alert" hidden></div>
     </div>
@@ -542,8 +553,159 @@
   </form>
 </div>
 
+<!-- Add / Edit Student Modal -->
+<div id="studentModal" class="modal" hidden role="dialog" aria-modal="true">
+  <form id="studentEditForm" class="modal-card" novalidate>
+    <div class="modal-head">
+      <h3 id="smTitle">Add Student</h3>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div class="field">
+          <label for="smRoll">Roll Number (Username)</label>
+          <input id="smRoll" class="input mono" placeholder="e.g. 12138" required>
+        </div>
+        <div class="field">
+          <label for="smScholar">Scholar Number</label>
+          <input id="smScholar" class="input mono" placeholder="e.g. 4501" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="smName">Full Name</label>
+        <input id="smName" class="input" placeholder="e.g. Rahul Sharma" required>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label for="smClass">Class</label><select id="smClass" class="select"></select></div>
+        <div class="field"><label for="smSection">Section</label><select id="smSection" class="select"></select></div>
+        <div class="field"><label for="smStream">Stream</label><input id="smStream" class="input" readonly style="background:var(--hover)"></div>
+      </div>
+      <div id="smAlert" class="alert" hidden></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button id="smSaveBtn" type="submit" class="btn btn-primary">Save Student</button>
+    </div>
+  </form>
+</div>
+
+<!-- Reset / Set Student Password Modal -->
+<div id="pwdModal" class="modal" hidden role="dialog" aria-modal="true">
+  <form id="pwdForm" class="modal-card modal-sm" novalidate>
+    <div class="modal-head">
+      <h3>Manage Student Password</h3>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info" id="pwdStudentInfo"></div>
+      <div class="field">
+        <label for="pwdNewInput">Set New Password</label>
+        <input id="pwdNewInput" class="input" type="text" placeholder="Enter new password (min 4 chars)">
+        <span class="hint">Give this new password directly to the student, or click "Clear Password" below so they can register again with their Scholar Number.</span>
+      </div>
+      <div id="pwdAlert" class="alert" hidden></div>
+    </div>
+    <div class="modal-foot" style="justify-content:space-between">
+      <button type="button" id="pwdClearBtn" class="btn btn-amber btn-sm">Clear Password</button>
+      <div class="row">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" id="pwdSaveBtn" class="btn btn-primary">Update Password</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- CSV Import Modal -->
+<div id="csvModal" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-card modal-xl">
+    <div class="modal-head">
+      <h3>Import Students via CSV</h3>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="ai-helper-strip">
+        <div style="font-size:13px;color:#1E3A8A">
+          <strong>CSV not in the right format?</strong> Copy our AI Converter Prompt and paste your rough Excel/CSV in Gemini or ChatGPT.
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" id="csvOpenPromptBtn">Get AI Format Prompt</button>
+      </div>
+
+      <div class="alert alert-info" style="font-size:12.5px">
+        <div>
+          <strong>Required CSV headers:</strong> <code class="mono">roll_number,scholar_no,student_name,class_name,section,stream</code><br>
+          Example row: <code class="mono">10101,2310,Aasha Chouhan,10th,A,General</code>
+        </div>
+      </div>
+
+      <input id="csvFileInput" class="file-input" type="file" accept=".csv,text/csv">
+      <div class="dropzone" id="csvDrop">
+        <button type="button" class="btn btn-primary" id="csvPickBtn">Upload .CSV File</button>
+        <p>Only properly formatted CSV files with all 6 required headers will be accepted.</p>
+      </div>
+
+      <div id="csvAlert" class="alert" hidden></div>
+
+      <div id="csvPreviewWrap" hidden>
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <strong id="csvPreviewCount">0 valid rows ready</strong>
+        </div>
+        <div class="table-wrap" style="max-height:240px;border:1px solid var(--border);border-radius:7px">
+          <table>
+            <thead><tr><th>Roll No</th><th>Scholar No</th><th>Name</th><th>Class</th><th>Sec</th><th>Stream</th></tr></thead>
+            <tbody id="csvPreviewBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="button" id="csvSaveBtn" class="btn btn-primary" disabled>Import Students</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI CSV Format Converter Prompt Modal -->
+<div id="csvPromptModal" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-card modal-lg">
+    <div class="modal-head">
+      <h3>AI Prompt — Convert Any Excel/CSV to Portal Format</h3>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info">
+        <div>Copy this prompt, paste it into <strong>Gemini</strong> or <strong>ChatGPT</strong>, and attach your rough Excel/CSV file. It will output a clean CSV ready to upload directly here.</div>
+      </div>
+      <div id="csvPromptText" class="prompt-box"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close>Close</button>
+      <button type="button" id="copyCsvPromptBtn" class="btn btn-primary">Copy AI Prompt</button>
+    </div>
+  </div>
+</div>
+
+<!-- Master AI Paper Prompt Modal -->
+<div id="aiPromptModal" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-card modal-lg">
+    <div class="modal-head">
+      <h3>CBSE — Master AI Question Generator Prompt</h3>
+      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info">
+        <div>Copy this prompt and paste it into <strong>Gemini</strong> or <strong>ChatGPT</strong>. It asks for your subject &amp; chapter, reviews every question with you, and generates both a <strong>.docx Word file</strong> and a <strong>copy-paste block</strong>.</div>
+      </div>
+      <div id="masterPromptText" class="prompt-box"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close>Close</button>
+      <button type="button" id="copyMasterPromptBtn" class="btn btn-primary">Copy Master Prompt</button>
+    </div>
+  </div>
+</div>
+
 <!-- Question add / edit -->
-<div id="questionModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="qmTitle">
+<div id="questionModal" class="modal" hidden role="dialog" aria-modal="true">
   <form id="questionForm" class="modal-card modal-lg" novalidate>
     <div class="modal-head">
       <h3 id="qmTitle">Add question</h3>
@@ -557,44 +719,37 @@
           <button type="button" data-mode="2" aria-pressed="false">Photo + typed options</button>
           <button type="button" data-mode="3" aria-pressed="false">Full MCQ photo</button>
         </div>
-        <span id="qmModeHint" class="hint"></span>
       </div>
-
       <div id="qmImageWrap" class="field" hidden>
         <span class="label">Question photo</span>
         <input id="qmFileGallery" class="file-input" type="file" accept="image/*">
         <input id="qmFileCamera" class="file-input" type="file" accept="image/*" capture="environment">
         <div id="qmDrop" class="dropzone">
           <div class="row" style="justify-content:center">
-            <button type="button" class="btn btn-sm" data-pick="gallery">Choose from gallery / files</button>
+            <button type="button" class="btn btn-sm" data-pick="gallery">Choose image</button>
             <button type="button" class="btn btn-sm" data-pick="camera">Take photo</button>
           </div>
-          <p>On a computer you can also drag an image here or paste a screenshot (Ctrl+V). Photos are compressed to about 250 KB.</p>
+          <p>Drag &amp; drop or paste a screenshot (Ctrl+V).</p>
         </div>
         <div id="qmPreviewWrap" class="preview" hidden>
           <img id="qmPreviewImg" alt="Question photo preview">
           <div class="preview-bar">
             <span id="qmPreviewInfo"></span>
             <span class="spacer"></span>
-            <button type="button" class="btn btn-sm" data-pick="gallery">Replace</button>
             <button type="button" class="btn btn-sm btn-danger" id="qmRemoveImg">Remove</button>
           </div>
         </div>
       </div>
-
       <div class="field">
-        <label for="qmText" id="qmTextLabel">Question text</label>
+        <label for="qmText">Question text</label>
         <textarea id="qmText" class="textarea" rows="3" placeholder="Type the question…"></textarea>
       </div>
-
       <div id="qmOptionsWrap" class="grid-2">
         <div class="field"><label for="qmOptA">Option A</label><input id="qmOptA" class="input" type="text"></div>
         <div class="field"><label for="qmOptB">Option B</label><input id="qmOptB" class="input" type="text"></div>
         <div class="field"><label for="qmOptC">Option C</label><input id="qmOptC" class="input" type="text"></div>
         <div class="field"><label for="qmOptD">Option D</label><input id="qmOptD" class="input" type="text"></div>
       </div>
-      <div id="qmMode3Note" class="alert alert-info" hidden>Options A–D are inside the photo. Students will see plain “Option A”–“Option D” buttons.</div>
-
       <div class="field">
         <span class="label">Correct option</span>
         <div class="letter-pick">
@@ -603,7 +758,6 @@
           <label><input type="radio" name="qmCorrect" value="C"><span>C</span></label>
           <label><input type="radio" name="qmCorrect" value="D"><span>D</span></label>
         </div>
-        <span id="qmCorrectHint" class="hint" hidden></span>
       </div>
       <div id="qmAlert" class="alert" hidden></div>
     </div>
@@ -615,67 +769,31 @@
   </form>
 </div>
 
-<!-- Master AI Prompt Modal -->
-<div id="aiPromptModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="aiPromptTitle">
-  <div class="modal-card modal-lg">
-    <div class="modal-head">
-      <h3 id="aiPromptTitle">CBSE Class 12 — Master AI Question Generator Prompt</h3>
-      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="alert alert-info">
-        <div>
-          <strong>How to use:</strong> Click <strong>Copy Prompt</strong> below and paste it into <strong>Gemini</strong> or <strong>ChatGPT</strong>. The AI will ask for your CBSE subject &amp; chapter, verify questions with you, ask for final approval, and generate both a <strong>.docx Word file</strong> and a <strong>1-click copy-paste block</strong> for this portal.
-        </div>
-      </div>
-      <div id="masterPromptText" class="prompt-box"></div>
-    </div>
-    <div class="modal-foot">
-      <button type="button" class="btn" data-close>Close</button>
-      <button type="button" id="copyMasterPromptBtn" class="btn btn-primary">Copy Master Prompt</button>
-    </div>
-  </div>
-</div>
-
 <!-- DOCX / Paste Bulk Importer Modal -->
-<div id="importModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="impTitle">
+<div id="importModal" class="modal" hidden role="dialog" aria-modal="true">
   <div class="modal-card modal-xl">
     <div class="modal-head">
-      <h3 id="impTitle">Import MCQs from Word (.docx) or Text</h3>
+      <h3>Import MCQs from Word (.docx) or Text</h3>
       <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
     </div>
     <div class="modal-body">
-      <!-- Step A: Upload or Paste -->
       <div id="impSourceStep" class="stack">
         <div class="ai-helper-strip">
-          <div style="font-size:13px;color:#1E3A8A">
-            <strong>Need AI to create the CBSE paper first?</strong> Copy our CBSE Master Prompt and paste it in Gemini / ChatGPT.
-          </div>
+          <div style="font-size:13px;color:#1E3A8A"><strong>Need AI to create the paper first?</strong> Copy our CBSE Master Prompt.</div>
           <button type="button" class="btn btn-sm btn-primary" id="impOpenPromptBtn">Get AI Prompt</button>
         </div>
-
-        <input id="impDocxFile" class="file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-        <div class="dropzone" id="impDrop">
+        <input id="impDocxFile" class="file-input" type="file" accept=".docx">
+        <div class="dropzone">
           <button type="button" class="btn btn-primary" id="impPickDocx">Upload .docx Word File</button>
-          <p>Select a Microsoft Word (.docx) file containing your numbered MCQs and options (A, B, C, D).</p>
+          <p>Or paste numbered MCQs below.</p>
         </div>
-
-        <div class="field">
-          <label for="impRawText">Or paste questions directly from Word / AI output</label>
-          <textarea id="impRawText" class="textarea" rows="8" placeholder="Example format:&#10;1. What is the SI unit of electric charge?&#10;(A) Volt&#10;(B) Coulomb&#10;(C) Ampere&#10;(D) Ohm&#10;Ans: B"></textarea>
-          <span class="hint">Supports formats like 1. / Q1. and (A) / A) / a. — If "Ans: B" is included, correct answers are auto-selected.</span>
-        </div>
+        <textarea id="impRawText" class="textarea" rows="8" placeholder="1. Question text?&#10;(A) Opt A&#10;(B) Opt B&#10;(C) Opt C&#10;(D) Opt D&#10;Ans: B"></textarea>
         <div id="impStep1Alert" class="alert" hidden></div>
       </div>
-
-      <!-- Step B: Review & Tick Correct Answers -->
       <div id="impReviewStep" class="stack" hidden>
         <div class="row" style="justify-content:space-between">
-          <div>
-            <strong id="impCountLabel">0 questions detected</strong>
-            <div class="hint">Verify or click the correct option (A, B, C, or D) for each question below.</div>
-          </div>
-          <button type="button" class="btn btn-sm" id="impBackToSource">← Upload different file</button>
+          <strong id="impCountLabel">0 questions</strong>
+          <button type="button" class="btn btn-sm" id="impBackToSource">← Back</button>
         </div>
         <div id="impPreviewList" class="imp-list"></div>
         <div id="impStep2Alert" class="alert" hidden></div>
@@ -689,37 +807,8 @@
   </div>
 </div>
 
-<!-- Student edit -->
-<div id="studentModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="smTitle">
-  <form id="studentEditForm" class="modal-card modal-sm" novalidate>
-    <div class="modal-head">
-      <h3 id="smTitle">Edit student</h3>
-      <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="field">
-        <label for="smRoll">Roll number</label>
-        <input id="smRoll" class="input mono" type="text" maxlength="30" autocapitalize="characters">
-      </div>
-      <div class="field">
-        <label for="smName">Student name <span class="muted">(optional)</span></label>
-        <input id="smName" class="input" type="text" maxlength="120">
-      </div>
-      <div class="field">
-        <label for="smStream">Stream</label>
-        <select id="smStream" class="select"><option>Science</option><option>Commerce</option></select>
-      </div>
-      <div id="smAlert" class="alert" hidden></div>
-    </div>
-    <div class="modal-foot">
-      <button type="button" class="btn" data-close>Cancel</button>
-      <button id="smSaveBtn" type="submit" class="btn btn-primary">Save changes</button>
-    </div>
-  </form>
-</div>
-
-<!-- Confirm -->
-<div id="confirmModal" class="modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="cmTitle">
+<!-- Confirm Modal -->
+<div id="confirmModal" class="modal" hidden role="alertdialog" aria-modal="true">
   <div class="modal-card modal-sm">
     <div class="modal-head"><h3 id="cmTitle">Are you sure?</h3></div>
     <div class="modal-body"><p id="cmMessage" class="muted" style="font-size:13.5px"></p></div>
@@ -730,11 +819,9 @@
   </div>
 </div>
 
-<!-- Image zoom -->
-<div id="zoomModal" class="modal zoom-modal" hidden role="dialog" aria-modal="true" aria-label="Image preview">
-  <div class="zoom-stage" data-close-zoom>
-    <img id="zoomImg" alt="Enlarged question image">
-  </div>
+<!-- Image Zoom -->
+<div id="zoomModal" class="modal zoom-modal" hidden role="dialog" aria-modal="true">
+  <div class="zoom-stage" data-close-zoom><img id="zoomImg" alt="Enlarged image"></div>
   <button type="button" class="icon-btn zoom-close" data-close aria-label="Close">✕</button>
 </div>
 
@@ -748,60 +835,54 @@ const SUPABASE_URL = 'https://kqrsffzbtxehewqzaaoe.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtxcnNmZnpidHhlaGV3cXphYW9lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5ODUyNTIsImV4cCI6MjExMjU2MTI1Mn0.2p1uQ6As_SHYPENxQ81GHtJ0pSGINmY_KLHjc5GsNMY';
 
 const SCHOOL_NAME = 'Vatsalya Public School';
-const STREAMS = {
-  Science:  ['Physics', 'Chemistry', 'Maths'],
-  Commerce: ['Economics', 'Accounts', 'Business Studies']
-};
 const BUCKET = 'question-images';
-const TARGET_IMAGE_BYTES = 250 * 1024;
-const MAX_IMAGE_DIMENSION = 1600;
 const LETTERS = ['A', 'B', 'C', 'D'];
 const MODE_LABELS = { 1: 'Typed', 2: 'Photo + options', 3: 'Full photo' };
 
-const MASTER_AI_PROMPT = `You are an expert CBSE Class 12 Senior Faculty & Board Exam Paper Setter for Vatsalya Public School. Your job is to help me create high-quality, 100% syllabus-aligned CBSE Class 12 Multiple Choice Questions (MCQs) ready for our online assessment portal.
+const MASTER_AI_PROMPT = `You are an expert CBSE Senior Faculty & Board Exam Paper Setter for Vatsalya Public School. Help me create syllabus-aligned Multiple Choice Questions (MCQs) ready for our online portal.
 
-Follow this exact 4-step workflow strictly — DO NOT skip steps or generate questions before asking me first:
-
+Follow this exact 4-step workflow strictly:
 STEP 1 — ASK DETAILS FIRST:
-Greet me briefly and ask me these 4 questions in one clean message:
-1. Subject (Class 12 Science: Physics / Chemistry / Maths OR Class 12 Commerce: Economics / Accounts / Business Studies)
-2. Chapter(s) or Specific Topics to cover
-3. Total number of MCQs required (e.g., 10, 15, 20, 30)
-4. Question Mix / Difficulty (e.g., Standard Board Level, Competency-Based / Application MCQs, Assertion-Reasoning, or Numerical-heavy)
+Ask me:
+1. Class & Stream (e.g., 12th Science / Commerce / Arts, or 10th)
+2. Subject & Chapter(s)
+3. Total number of MCQs required
+4. Difficulty / Mix (Board Level / Competency-Based / Assertion-Reason)
 
-STEP 2 — GENERATE & REVIEW WITH TEACHER:
-Once I reply with the details:
-- Strictly follow the latest CBSE Class 12 NCERT curriculum, terminology, SI units, and CBSE Board Exam marking standards. Ensure zero out-of-syllabus questions and zero ambiguous options.
-- Present all questions clearly numbered (1, 2, 3...) along with Options (A), (B), (C), (D), the Correct Answer, and a 1-line CBSE Marking Scheme explanation so I can verify accuracy.
-- At the end of the list, ask me: "Please review all questions above. Let me know if you want to edit, replace, or adjust the difficulty of any question — or reply 'APPROVED' for final generation."
+STEP 2 — GENERATE & REVIEW:
+Present all numbered MCQs with Options (A), (B), (C), (D), the Correct Answer, and a 1-line explanation. Ask me to review and reply "APPROVED" or request edits.
 
-STEP 3 — HANDLE EDITS (IF ANY):
-If I ask to change or replace any question, update it immediately and ask for final approval again.
+STEP 3 — HANDLE EDITS if any, then ask for approval again.
 
-STEP 4 — FINAL OUTPUT (ONLY AFTER I SAY "APPROVED"):
-Once I give final approval, provide BOTH of the following deliverables in your response:
-
-DELIVERABLE A — DOWNLOADABLE WORD (.DOCX) FILE:
-Generate and provide a clean, downloadable Microsoft Word (.docx) file containing the formatted CBSE Class 12 Question Paper (Header: Vatsalya Public School — Class 12 Assessment) with a separate Answer Key table at the end.
-
-DELIVERABLE B — PORTAL COPY-PASTE CODE BLOCK:
-Provide a plain-text code block containing ALL approved questions with their exact correct answers in this strict format (no extra commentary, no explanations, no bold markers inside the code block) so I can directly paste it into the VPS Test Portal:
+STEP 4 — FINAL OUTPUT (ONLY AFTER "APPROVED"):
+Provide BOTH:
+1. A downloadable Word (.docx) file of the paper with an Answer Key table.
+2. A plain-text copy-paste code block in this strict format:
 
 1. Question text here
-(A) Option A text
-(B) Option B text
-(C) Option C text
-(D) Option D text
+(A) Option A
+(B) Option B
+(C) Option C
+(D) Option D
 Ans: B
 
-2. Next question text here
-(A) Option A text
-(B) Option B text
-(C) Option C text
-(D) Option D text
-Ans: D
+Start now with STEP 1.`;
 
-Start now with STEP 1 and ask me the 4 questions.`;
+const CSV_AI_PROMPT = `You are a data formatting assistant for Vatsalya Public School's Student Portal.
+I am giving you a raw Excel/CSV list of students. Please convert it into a clean, downloadable CSV file with these EXACT 6 column headers (lowercase, exact spelling, no extra spaces):
+
+roll_number,scholar_no,student_name,class_name,section,stream
+
+Rules to follow:
+1. roll_number: Unique username with NO spaces. Format: [Class digits][Section number: A=1, B=2, C=3][2-digit serial] (e.g., 10th A starts 10101, 10th B starts 10201, 12th A starts 12101, 12th B starts 12201, 12th C starts 12301).
+2. scholar_no: Unique student Scholar Number (text/digits only, no spaces).
+3. student_name: Full Name (First Name + Last Name combined cleanly in Title Case).
+4. class_name: e.g., 10th, 11th, 12th.
+5. section: Single uppercase letter (A, B, C...).
+6. stream: Stream name matching the school (e.g., Science, Commerce, Arts, General).
+7. Output ONLY the clean CSV file (and show a preview in a code block). Remove blank rows and duplicate scholar numbers.
+
+Here is my data (or attached file):`;
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -809,279 +890,532 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 let sb = null;
 const state = {
   user: null,
+  classes: [],
+  subjects: [],
   quizzes: [],
   students: [],
-  studentsLoaded: false,
   currentQuiz: null,
   questions: [],
   results: [],
   resultsQuizId: ''
 };
 
-/* ---------------------------- Helpers ---------------------------- */
-function esc(v) {
-  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
+/* ---------- Helpers ---------- */
+function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function normRoll(v) { return String(v ?? '').replace(/\s+/g, '').toUpperCase(); }
-const ROLL_RE = /^[A-Z0-9][A-Z0-9\-\/_.]{0,29}$/;
-function fmtDateTime(iso) {
-  if (!iso) return '—';
-  return new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-}
-function fmtDate(iso) {
-  if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-}
-function fmtBytes(n) {
-  if (n < 1024) return n + ' B';
-  if (n < 1048576) return Math.round(n / 1024) + ' KB';
-  return (n / 1048576).toFixed(1) + ' MB';
-}
-function uid() {
-  if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
-  return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
-}
-function pct(score, total) { return total ? Math.round((score / total) * 1000) / 10 : 0; }
-function plural(n, word) { return `${n} ${word}${n === 1 ? '' : 's'}`; }
+function fmtDateTime(iso) { return iso ? new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—'; }
+function pct(s, t) { return t ? Math.round((s / t) * 1000) / 10 : 0; }
+function plural(n, w) { return `${n} ${w}${n === 1 ? '' : 's'}`; }
 function toLocalInput(d) {
   const p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
+function uid() { return (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)); }
 function friendlyError(err) {
-  if (!err) return 'Something went wrong. Please try again.';
-  const msg = err.message || String(err);
-  if (/Failed to fetch|NetworkError|Load failed|network request failed|ERR_INTERNET/i.test(msg)) return 'Network error — please check your internet connection and try again.';
-  if (err.code === '23505') return 'This record already exists.';
-  if (err.code === '23514') return 'Some values are not allowed. Please check the form.';
-  if (err.code === '42501' || /row-level security|permission denied/i.test(msg)) return 'Permission denied. Make sure you are signed in and that supabase_setup.sql has been run.';
-  if (err.code === 'PGRST202' || /Could not find the function/i.test(msg)) return 'Database functions are missing. Please run supabase_setup.sql in the Supabase SQL Editor.';
-  if (err.code === '42P01' || /relation .* does not exist/i.test(msg)) return 'Database tables are missing. Please run supabase_setup.sql in the Supabase SQL Editor.';
-  if (/Bucket not found/i.test(msg)) return 'Storage bucket "question-images" not found. Please run supabase_setup.sql.';
-  if (/JWT expired|invalid JWT/i.test(msg)) return 'Your session has expired. Please sign in again.';
-  return msg;
+  if (!err) return 'Something went wrong.';
+  const m = err.message || String(err);
+  if (err.code === '23505') return 'Duplicate record: Roll Number or Scholar Number already exists.';
+  if (/row-level security|permission denied/i.test(m)) return 'Permission denied. Make sure you are signed in as admin/teacher.';
+  return m;
 }
 function showAlert(el, type, html) { el.className = 'alert alert-' + type; el.innerHTML = html; el.hidden = false; }
 function clearAlert(el) { el.hidden = true; el.innerHTML = ''; }
-function toast(msg, type = 'info', ms = 3600) {
+function toast(msg, type = 'info') {
   const t = document.createElement('div');
   t.className = 'toast ' + type;
   t.textContent = msg;
   $('#toasts').appendChild(t);
-  setTimeout(() => { t.style.transition = 'opacity .25s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 260); }, ms);
+  setTimeout(() => { t.remove(); }, 3400);
 }
 function setBusy(btn, busy, text) {
   if (busy) {
     if (!btn.dataset.label) btn.dataset.label = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = `<span class="spinner"></span>${esc(text || 'Working…')}`;
+    btn.disabled = true; btn.innerHTML = `<span class="spinner"></span>${esc(text || 'Working…')}`;
   } else {
     btn.disabled = false;
     if (btn.dataset.label) { btn.innerHTML = btn.dataset.label; delete btn.dataset.label; }
   }
 }
-function fillSubjects(sel, stream, placeholder) {
-  const subjects = stream ? STREAMS[stream] : [...STREAMS.Science, ...STREAMS.Commerce];
-  sel.innerHTML = (placeholder ? `<option value="">${esc(placeholder)}</option>` : '') +
-    subjects.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-}
-function segValue(seg) { const b = $('button[aria-pressed="true"]', seg); return b ? b.dataset.value : null; }
-function bindSeg(seg, onChange) {
-  seg.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    $$('button', seg).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    onChange && onChange(b);
-  });
-}
-async function fetchAll(build) {
-  const size = 1000; let from = 0; let out = [];
-  for (;;) {
-    const { data, error } = await build().range(from, from + size - 1);
-    if (error) throw error;
-    out = out.concat(data || []);
-    if (!data || data.length < size) break;
-    from += size;
-  }
-  return out;
-}
-function loadingHTML(text = 'Loading…') { return `<div class="loading"><span class="spinner"></span>${esc(text)}</div>`; }
-
-/* ---------------------------- Modals ---------------------------- */
-let confirmResolver = null;
 function openModal(id) {
   const m = document.getElementById(id);
-  m.hidden = false;
-  document.body.classList.add('modal-open');
+  m.hidden = false; document.body.classList.add('modal-open');
   requestAnimationFrame(() => m.classList.add('open'));
 }
 function closeModal(id) {
   const m = document.getElementById(id);
   if (!m || m.hidden) return;
-  if (id === 'questionModal' && qm.busy) return;
-  m.classList.remove('open');
-  m.hidden = true;
+  m.classList.remove('open'); m.hidden = true;
   if (id === 'confirmModal' && confirmResolver) { const r = confirmResolver; confirmResolver = null; r(false); }
-  if (id === 'questionModal') resetQuestionImage();
   if (!$$('.modal').some(x => !x.hidden)) document.body.classList.remove('modal-open');
 }
-function confirmDialog({ title, message, okText = 'Confirm', danger = true }) {
+let confirmResolver = null;
+function confirmDialog({ title, message, okText = 'Confirm' }) {
   return new Promise(resolve => {
     $('#cmTitle').textContent = title;
     $('#cmMessage').textContent = message;
-    const ok = $('#cmOk');
-    ok.textContent = okText;
-    ok.className = 'btn ' + (danger ? 'btn-danger-solid' : 'btn-primary');
+    $('#cmOk').textContent = okText;
     confirmResolver = resolve;
     openModal('confirmModal');
-    setTimeout(() => $('#cmCancel').focus(), 30);
   });
 }
 $('#cmOk').addEventListener('click', () => { const r = confirmResolver; confirmResolver = null; closeModal('confirmModal'); r && r(true); });
 $('#cmCancel').addEventListener('click', () => closeModal('confirmModal'));
 document.addEventListener('click', e => {
-  const closer = e.target.closest('[data-close]');
-  if (closer) { closeModal(closer.closest('.modal').id); return; }
-  if (e.target.classList && e.target.classList.contains('modal')) { closeModal(e.target.id); return; }
+  const c = e.target.closest('[data-close]');
+  if (c) { closeModal(c.closest('.modal').id); return; }
+  if (e.target.classList && e.target.classList.contains('modal')) closeModal(e.target.id);
   if (e.target.hasAttribute && e.target.hasAttribute('data-close-zoom')) closeModal('zoomModal');
   const z = e.target.closest('[data-zoom]');
-  if (z) openZoom(z.dataset.zoom);
-});
-document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  const open = $$('.modal').filter(m => !m.hidden);
-  if (open.length) closeModal(open[open.length - 1].id);
-});
-function openZoom(url) { $('#zoomImg').src = url; openModal('zoomModal'); }
-
-/* ---------------------------- Master AI Prompt Modal ---------------------------- */
-function openAiPromptModal() {
-  $('#masterPromptText').textContent = MASTER_AI_PROMPT;
-  const copyBtn = $('#copyMasterPromptBtn');
-  copyBtn.textContent = 'Copy Master Prompt';
-  openModal('aiPromptModal');
-}
-$('#globalAiPromptBtn').addEventListener('click', openAiPromptModal);
-$('#aiPromptBtn').addEventListener('click', openAiPromptModal);
-$('#impOpenPromptBtn').addEventListener('click', () => {
-  closeModal('importModal');
-  openAiPromptModal();
-});
-$('#copyMasterPromptBtn').addEventListener('click', async () => {
-  const btn = $('#copyMasterPromptBtn');
-  try {
-    await navigator.clipboard.writeText(MASTER_AI_PROMPT);
-    btn.textContent = 'Copied! Paste in Gemini / ChatGPT ✓';
-    toast('Master Prompt copied to clipboard', 'success');
-    setTimeout(() => { btn.textContent = 'Copy Master Prompt'; }, 3000);
-  } catch (_) {
-    // Fallback selection
-    const range = document.createRange();
-    range.selectNodeContents($('#masterPromptText'));
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-    document.execCommand('copy');
-    btn.textContent = 'Copied! ✓';
-    toast('Master Prompt copied', 'success');
-  }
+  if (z) { $('#zoomImg').src = z.dataset.zoom; openModal('zoomModal'); }
 });
 
-/* ---------------------------- Auth ---------------------------- */
-let loadedForUser = null;
+/* ---------- Auth ---------- */
 async function init() {
-  fillSubjects($('#testFilterSubject'), '', 'All subjects');
-  if (!window.supabase) return;
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, storageKey: 'vps-faculty-auth' }
+    auth: { persistSession: true, autoRefreshToken: true, storageKey: 'vps-admin-auth' }
   });
-  try {
-    const { data } = await sb.auth.getSession();
-    handleSession(data.session);
-  } catch (e) {
-    showAlert($('#loginAlert'), 'error', esc(friendlyError(e)));
-  }
-  sb.auth.onAuthStateChange((_event, session) => {
-    setTimeout(() => handleSession(session), 0);
-  });
+  const { data } = await sb.auth.getSession();
+  handleSession(data.session);
+  sb.auth.onAuthStateChange((_ev, s) => setTimeout(() => handleSession(s), 0));
 }
+let loaded = false;
 function handleSession(session) {
   if (session && session.user) {
     state.user = session.user;
     $('#loginView').hidden = true;
     $('#appView').hidden = false;
     $('#userEmail').textContent = session.user.email || '';
-    if (loadedForUser !== session.user.id) {
-      loadedForUser = session.user.id;
-      loadQuizzes();
-      loadStudents();
-    }
+    if (!loaded) { loaded = true; loadAllData(); }
   } else {
-    state.user = null;
-    loadedForUser = null;
+    state.user = null; loaded = false;
     $('#appView').hidden = true;
     $('#loginView').hidden = false;
   }
 }
+async function loadAllData() {
+  await loadClassesAndSubjects();
+  await Promise.all([loadQuizzes(), loadStudents()]);
+}
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const alertEl = $('#loginAlert'); clearAlert(alertEl);
+  clearAlert($('#loginAlert'));
   const email = $('#loginEmail').value.trim();
   const password = $('#loginPassword').value;
-  if (!email || !password) { showAlert(alertEl, 'error', 'Please enter your email and password.'); return; }
-  const btn = $('#loginBtn');
-  setBusy(btn, true, 'Signing in…');
-  try {
-    const { error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) {
-      const m = /invalid login credentials/i.test(error.message) ? 'Incorrect email or password.' : friendlyError(error);
-      showAlert(alertEl, 'error', esc(m));
-    } else {
-      $('#loginPassword').value = '';
-    }
-  } catch (err) {
-    showAlert(alertEl, 'error', esc(friendlyError(err)));
-  } finally {
-    setBusy(btn, false);
-  }
+  const btn = $('#loginBtn'); setBusy(btn, true, 'Signing in…');
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  setBusy(btn, false);
+  if (error) showAlert($('#loginAlert'), 'error', 'Incorrect email or password.');
 });
-$('#logoutBtn').addEventListener('click', async () => {
-  await sb.auth.signOut().catch(() => {});
-  closeBuilder();
-  showTab('tests');
-});
+$('#logoutBtn').addEventListener('click', async () => { await sb.auth.signOut(); });
 
-/* ---------------------------- Tabs ---------------------------- */
 function showTab(name) {
   $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
   $$('.panel').forEach(p => { p.hidden = p.id !== 'panel-' + name; });
   if (name === 'results') populateResultsQuizSelect();
-  window.scrollTo({ top: 0 });
 }
 $$('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
 
+/* ---------- AI Prompt Modals ---------- */
+async function copyText(text, btn, defaultLabel) {
+  try { await navigator.clipboard.writeText(text); } catch (_) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  btn.textContent = 'Copied! ✓'; toast('Prompt copied to clipboard', 'success');
+  setTimeout(() => { btn.textContent = defaultLabel; }, 2500);
+}
+$('#globalAiPromptBtn').addEventListener('click', () => { $('#masterPromptText').textContent = MASTER_AI_PROMPT; openModal('aiPromptModal'); });
+$('#aiPromptBtn').addEventListener('click', () => { $('#masterPromptText').textContent = MASTER_AI_PROMPT; openModal('aiPromptModal'); });
+$('#impOpenPromptBtn').addEventListener('click', () => { closeModal('importModal'); $('#masterPromptText').textContent = MASTER_AI_PROMPT; openModal('aiPromptModal'); });
+$('#copyMasterPromptBtn').addEventListener('click', () => copyText(MASTER_AI_PROMPT, $('#copyMasterPromptBtn'), 'Copy Master Prompt'));
+
+$('#openCsvPromptBtn').addEventListener('click', () => { $('#csvPromptText').textContent = CSV_AI_PROMPT; openModal('csvPromptModal'); });
+$('#csvOpenPromptBtn').addEventListener('click', () => { closeModal('csvModal'); $('#csvPromptText').textContent = CSV_AI_PROMPT; openModal('csvPromptModal'); });
+$('#copyCsvPromptBtn').addEventListener('click', () => copyText(CSV_AI_PROMPT, $('#copyCsvPromptBtn'), 'Copy AI Prompt'));
+
 /* =====================================================================
-   TESTS
+   CLASSES & SUBJECTS (DYNAMIC)
+   ===================================================================== */
+function uniqueClasses() { return [...new Set(state.classes.map(c => c.class_name))]; }
+function streamsForClass(cls) {
+  const list = state.classes.filter(c => !cls || c.class_name === cls).map(c => c.stream);
+  return [...new Set(list)];
+}
+function subjectsFor(cls, stream) {
+  return state.subjects.filter(s => (!cls || s.class_name === cls) && (!stream || s.stream === stream)).map(s => s.name);
+}
+function fillSelect(sel, items, placeholder) {
+  const prev = sel.value;
+  sel.innerHTML = (placeholder ? `<option value="">${esc(placeholder)}</option>` : '') +
+    items.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  if (items.includes(prev)) sel.value = prev;
+}
+
+async function loadClassesAndSubjects() {
+  clearAlert($('#classesAlert'));
+  const [cRes, sRes] = await Promise.all([
+    sb.from('classes').select('*').order('class_name').order('section'),
+    sb.from('subjects').select('*').order('class_name').order('stream').order('name')
+  ]);
+  if (cRes.error) return showAlert($('#classesAlert'), 'error', esc(friendlyError(cRes.error)));
+  if (sRes.error) return showAlert($('#classesAlert'), 'error', esc(friendlyError(sRes.error)));
+  state.classes = cRes.data || [];
+  state.subjects = sRes.data || [];
+  renderClassesAndSubjects();
+  syncAllDropdowns();
+}
+
+function syncAllDropdowns() {
+  const clsList = uniqueClasses();
+  // Tests filters
+  fillSelect($('#testFilterClass'), clsList, 'All classes');
+  fillSelect($('#testFilterStream'), streamsForClass($('#testFilterClass').value), 'All streams');
+  fillSelect($('#testFilterSubject'), subjectsFor($('#testFilterClass').value, $('#testFilterStream').value), 'All subjects');
+  // Students filters
+  fillSelect($('#stuFilterClass'), clsList, 'All classes');
+  fillSelect($('#stuFilterStream'), streamsForClass($('#stuFilterClass').value), 'All streams');
+  // Subject add form
+  fillSelect($('#subClass'), clsList, '');
+  fillSelect($('#subStream'), streamsForClass($('#subClass').value), '');
+}
+
+function renderClassesAndSubjects() {
+  $('#classesCount').textContent = state.classes.length;
+  $('#classesBody').innerHTML = state.classes.length ? state.classes.map(c => `
+    <tr>
+      <td><strong>${esc(c.class_name)}</strong></td>
+      <td><span class="badge">${esc(c.section)}</span></td>
+      <td>${esc(c.stream)}</td>
+      <td class="mono muted">${esc(c.roll_prefix || '—')}</td>
+      <td class="right"><button class="btn btn-sm btn-danger" data-delcls="${c.id}">Delete</button></td>
+    </tr>`).join('') : `<tr><td colspan="5" class="empty">No classes yet.</td></tr>`;
+
+  $('#subjectsCount').textContent = state.subjects.length;
+  $('#subjectsBody').innerHTML = state.subjects.length ? state.subjects.map(s => `
+    <tr>
+      <td>${esc(s.class_name)}</td>
+      <td><span class="badge badge-blue">${esc(s.stream)}</span></td>
+      <td><strong>${esc(s.name)}</strong></td>
+      <td class="right"><button class="btn btn-sm btn-danger" data-delsub="${s.id}">Delete</button></td>
+    </tr>`).join('') : `<tr><td colspan="4" class="empty">No subjects yet.</td></tr>`;
+}
+
+$('#subClass').addEventListener('change', () => fillSelect($('#subStream'), streamsForClass($('#subClass').value), ''));
+
+$('#addClassForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const class_name = $('#clsName').value.trim();
+  const section = $('#clsSec').value.trim().toUpperCase();
+  const stream = $('#clsStream').value.trim();
+  const roll_prefix = $('#clsPrefix').value.trim() || null;
+  if (!class_name || !section || !stream) return;
+  const btn = $('#addClassBtn'); setBusy(btn, true, 'Adding…');
+  const { error } = await sb.from('classes').insert({ class_name, section, stream, roll_prefix });
+  setBusy(btn, false);
+  if (error) return showAlert($('#classesAlert'), 'error', esc(friendlyError(error)));
+  $('#clsName').value = ''; $('#clsSec').value = ''; $('#clsStream').value = ''; $('#clsPrefix').value = '';
+  toast('Class added', 'success');
+  await loadClassesAndSubjects();
+});
+
+$('#addSubjectForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const class_name = $('#subClass').value;
+  const stream = $('#subStream').value;
+  const name = $('#subName').value.trim();
+  if (!class_name || !stream || !name) return;
+  const btn = $('#addSubjectBtn'); setBusy(btn, true, 'Adding…');
+  const { error } = await sb.from('subjects').insert({ class_name, stream, name });
+  setBusy(btn, false);
+  if (error) return showAlert($('#classesAlert'), 'error', esc(friendlyError(error)));
+  $('#subName').value = '';
+  toast('Subject added', 'success');
+  await loadClassesAndSubjects();
+});
+
+$('#classesBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-delcls]'); if (!b) return;
+  const ok = await confirmDialog({ title: 'Delete this class/section?', message: 'Existing students or tests will keep their text label, but it will be removed from dropdowns.', okText: 'Delete' });
+  if (!ok) return;
+  const { error } = await sb.from('classes').delete().eq('id', b.dataset.delcls);
+  if (error) return toast(friendlyError(error), 'error');
+  toast('Class deleted', 'success'); loadClassesAndSubjects();
+});
+$('#subjectsBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-delsub]'); if (!b) return;
+  const ok = await confirmDialog({ title: 'Delete this subject?', message: 'Remove this subject from the list?', okText: 'Delete' });
+  if (!ok) return;
+  const { error } = await sb.from('subjects').delete().eq('id', b.dataset.delsub);
+  if (error) return toast(friendlyError(error), 'error');
+  toast('Subject deleted', 'success'); loadClassesAndSubjects();
+});
+
+/* =====================================================================
+   STUDENTS (FULL CRUD + PASSWORD RESET + CSV IMPORT)
+   ===================================================================== */
+async function loadStudents() {
+  clearAlert($('#studentsAlert'));
+  const { data, error } = await sb.from('students').select('*').order('class_name').order('roll_number');
+  if (error) return showAlert($('#studentsAlert'), 'error', esc(friendlyError(error)));
+  state.students = data || [];
+  renderStudents();
+}
+
+function renderStudents() {
+  const cls = $('#stuFilterClass').value;
+  const st = $('#stuFilterStream').value;
+  const reg = $('#stuFilterReg').value;
+  const term = $('#stuSearch').value.trim().toLowerCase();
+  const list = state.students.filter(s =>
+    (!cls || s.class_name === cls) &&
+    (!st || s.stream === st) &&
+    (!reg || (reg === 'yes' ? s.is_registered : !s.is_registered)) &&
+    (!term || s.roll_number.toLowerCase().includes(term) || (s.scholar_no || '').toLowerCase().includes(term) || (s.student_name || '').toLowerCase().includes(term))
+  );
+  $('#studentsCount').textContent = `${list.length} shown · ${state.students.length} total`;
+  const body = $('#studentsBody');
+  if (!list.length) {
+    body.innerHTML = `<tr><td colspan="7"><div class="empty"><h3>No students found</h3><p>Add students manually or import a CSV file.</p></div></td></tr>`;
+    return;
+  }
+  body.innerHTML = list.map(s => `
+    <tr>
+      <td class="mono"><strong>${esc(s.roll_number)}</strong></td>
+      <td class="mono muted">${esc(s.scholar_no || '—')}</td>
+      <td>${esc(s.student_name || '—')}</td>
+      <td>${esc(s.class_name || '12th')} - ${esc(s.section || 'A')}</td>
+      <td><span class="badge">${esc(s.stream)}</span></td>
+      <td>${s.is_registered ? '<span class="badge badge-green">Registered</span>' : '<span class="badge badge-amber">Not registered</span>'}</td>
+      <td class="right" style="white-space:nowrap">
+        <button class="btn btn-sm btn-amber" data-sact="pwd" data-id="${s.id}">Password</button>
+        <button class="btn btn-sm" data-sact="edit" data-id="${s.id}">Edit</button>
+        <button class="btn btn-sm btn-danger" data-sact="del" data-id="${s.id}">Delete</button>
+      </td>
+    </tr>`).join('');
+}
+$('#stuFilterClass').addEventListener('change', () => { fillSelect($('#stuFilterStream'), streamsForClass($('#stuFilterClass').value), 'All streams'); renderStudents(); });
+$('#stuFilterStream').addEventListener('change', renderStudents);
+$('#stuFilterReg').addEventListener('change', renderStudents);
+$('#stuSearch').addEventListener('input', renderStudents);
+
+/* Add / Edit Student Modal */
+let editingStudentId = null;
+function syncStudentModalSections(selectedSec) {
+  const cls = $('#smClass').value;
+  const secs = state.classes.filter(c => c.class_name === cls);
+  $('#smSection').innerHTML = secs.map(c => `<option value="${esc(c.section)}" data-stream="${esc(c.stream)}">${esc(c.section)} (${esc(c.stream)})</option>`).join('');
+  if (selectedSec) $('#smSection').value = selectedSec;
+  const opt = $('#smSection').selectedOptions[0];
+  $('#smStream').value = opt ? opt.dataset.stream : '';
+}
+$('#smClass').addEventListener('change', () => syncStudentModalSections());
+$('#smSection').addEventListener('change', () => {
+  const opt = $('#smSection').selectedOptions[0];
+  $('#smStream').value = opt ? opt.dataset.stream : '';
+});
+
+function openStudentModal(stu) {
+  editingStudentId = stu ? stu.id : null;
+  $('#smTitle').textContent = stu ? 'Edit Student' : 'Add New Student';
+  $('#smSaveBtn').textContent = stu ? 'Save Changes' : 'Add Student';
+  fillSelect($('#smClass'), uniqueClasses(), '');
+  $('#smRoll').value = stu ? stu.roll_number : '';
+  $('#smScholar').value = stu ? (stu.scholar_no || '') : '';
+  $('#smName').value = stu ? (stu.student_name || '') : '';
+  if (stu) $('#smClass').value = stu.class_name;
+  syncStudentModalSections(stu ? stu.section : null);
+  clearAlert($('#smAlert'));
+  openModal('studentModal');
+}
+$('#openAddStudentBtn').addEventListener('click', () => openStudentModal(null));
+
+$('#studentEditForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  clearAlert($('#smAlert'));
+  const roll_number = normRoll($('#smRoll').value);
+  const scholar_no = $('#smScholar').value.trim().toUpperCase();
+  const student_name = $('#smName').value.trim();
+  const class_name = $('#smClass').value;
+  const section = $('#smSection').value;
+  const stream = $('#smStream').value;
+  if (!roll_number || !scholar_no || !student_name) return showAlert($('#smAlert'), 'error', 'Roll Number, Scholar Number, and Name are required.');
+  const btn = $('#smSaveBtn'); setBusy(btn, true, 'Saving…');
+  const payload = { roll_number, scholar_no, student_name, class_name, section, stream };
+  const res = editingStudentId
+    ? await sb.from('students').update(payload).eq('id', editingStudentId)
+    : await sb.from('students').insert(payload);
+  setBusy(btn, false);
+  if (res.error) return showAlert($('#smAlert'), 'error', esc(friendlyError(res.error)));
+  closeModal('studentModal');
+  toast(editingStudentId ? 'Student updated' : 'Student added', 'success');
+  loadStudents();
+});
+
+/* Password Modal */
+let pwdStudent = null;
+$('#studentsBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-sact]'); if (!b) return;
+  const s = state.students.find(x => x.id === b.dataset.id); if (!s) return;
+  if (b.dataset.sact === 'edit') return openStudentModal(s);
+  if (b.dataset.sact === 'pwd') {
+    pwdStudent = s;
+    $('#pwdStudentInfo').innerHTML = `<strong>${esc(s.student_name)}</strong> · Roll: <span class="mono">${esc(s.roll_number)}</span> · Scholar: <span class="mono">${esc(s.scholar_no)}</span>`;
+    $('#pwdNewInput').value = '';
+    clearAlert($('#pwdAlert'));
+    openModal('pwdModal');
+    return;
+  }
+  const ok = await confirmDialog({ title: `Delete ${s.roll_number}?`, message: `${s.student_name} will be removed from the portal permanently.`, okText: 'Delete Student' });
+  if (!ok) return;
+  const { error } = await sb.from('students').delete().eq('id', s.id);
+  if (error) return toast(friendlyError(error), 'error');
+  toast(`Deleted ${s.roll_number}`, 'success');
+  loadStudents();
+});
+
+$('#pwdForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!pwdStudent) return;
+  const newPwd = $('#pwdNewInput').value;
+  if (newPwd.length < 4) return showAlert($('#pwdAlert'), 'error', 'Password must be at least 4 characters long.');
+  const btn = $('#pwdSaveBtn'); setBusy(btn, true, 'Updating…');
+  const { data, error } = await sb.rpc('admin_reset_student_password', { p_student_id: pwdStudent.id, p_new_password: newPwd });
+  setBusy(btn, false);
+  if (error || (data && !data.ok)) return showAlert($('#pwdAlert'), 'error', esc((data && data.message) || friendlyError(error)));
+  closeModal('pwdModal');
+  toast(`Password updated for ${pwdStudent.roll_number}`, 'success');
+  loadStudents();
+});
+
+$('#pwdClearBtn').addEventListener('click', async () => {
+  if (!pwdStudent) return;
+  const btn = $('#pwdClearBtn'); setBusy(btn, true, 'Clearing…');
+  const { data, error } = await sb.rpc('admin_reset_student_password', { p_student_id: pwdStudent.id, p_new_password: '' });
+  setBusy(btn, false);
+  if (error || (data && !data.ok)) return showAlert($('#pwdAlert'), 'error', esc((data && data.message) || friendlyError(error)));
+  closeModal('pwdModal');
+  toast(`Password cleared — ${pwdStudent.roll_number} can register again`, 'success');
+  loadStudents();
+});
+
+/* CSV Import */
+let csvRowsReady = [];
+const REQ_HEADERS = ['roll_number', 'scholar_no', 'student_name', 'class_name', 'section', 'stream'];
+
+$('#openCsvImportBtn').addEventListener('click', () => {
+  csvRowsReady = [];
+  $('#csvPreviewWrap').hidden = true;
+  $('#csvSaveBtn').disabled = true;
+  clearAlert($('#csvAlert'));
+  openModal('csvModal');
+});
+$('#csvPickBtn').addEventListener('click', () => $('#csvFileInput').click());
+
+function parseCsvLine(line) {
+  const out = []; let cur = ''; let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') { if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+    else if (ch === ',' && !inQ) { out.push(cur.trim()); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+$('#csvFileInput').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  clearAlert($('#csvAlert'));
+  $('#csvPreviewWrap').hidden = true;
+  $('#csvSaveBtn').disabled = true;
+  csvRowsReady = [];
+
+  const text = (await file.text()).replace(/^\uFEFF/, '');
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (lines.length < 2) return showAlert($('#csvAlert'), 'error', 'CSV file is empty or has no student rows.');
+
+  const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase().replace(/\s+/g, '_'));
+  const missing = REQ_HEADERS.filter(h => !headers.includes(h));
+  if (missing.length) {
+    return showAlert($('#csvAlert'), 'error',
+      `<div><strong>Wrong CSV Format!</strong> Missing required columns: <code class="mono">${esc(missing.join(', '))}</code>.<br>Click <strong>"Get AI Format Prompt"</strong> above to convert your file into the exact format.</div>`
+    );
+  }
+
+  const idx = {};
+  REQ_HEADERS.forEach(h => { idx[h] = headers.indexOf(h); });
+  const parsed = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = parseCsvLine(lines[i]);
+    const row = {
+      roll_number: normRoll(cols[idx.roll_number]),
+      scholar_no: (cols[idx.scholar_no] || '').trim().toUpperCase(),
+      student_name: (cols[idx.student_name] || '').trim(),
+      class_name: (cols[idx.class_name] || '').trim(),
+      section: (cols[idx.section] || '').trim().toUpperCase(),
+      stream: (cols[idx.stream] || '').trim()
+    };
+    if (row.roll_number && row.scholar_no && row.student_name && row.class_name && row.section && row.stream) {
+      parsed.push(row);
+    }
+  }
+  if (!parsed.length) return showAlert($('#csvAlert'), 'error', 'No valid student rows found. Make sure all 6 columns are filled.');
+
+  csvRowsReady = parsed;
+  $('#csvPreviewCount').textContent = `${parsed.length} valid students ready to import`;
+  $('#csvPreviewBody').innerHTML = parsed.slice(0, 50).map(r => `
+    <tr>
+      <td class="mono"><strong>${esc(r.roll_number)}</strong></td>
+      <td class="mono">${esc(r.scholar_no)}</td>
+      <td>${esc(r.student_name)}</td>
+      <td>${esc(r.class_name)}</td>
+      <td>${esc(r.section)}</td>
+      <td>${esc(r.stream)}</td>
+    </tr>`).join('') + (parsed.length > 50 ? `<tr><td colspan="6" class="muted">…and ${parsed.length - 50} more rows</td></tr>` : '');
+  $('#csvPreviewWrap').hidden = false;
+  $('#csvSaveBtn').disabled = false;
+});
+
+$('#csvSaveBtn').addEventListener('click', async () => {
+  if (!csvRowsReady.length) return;
+  const btn = $('#csvSaveBtn'); setBusy(btn, true, 'Importing…');
+  try {
+    // Auto-create any missing classes/sections
+    const classPairs = new Map();
+    csvRowsReady.forEach(r => classPairs.set(`${r.class_name}|${r.section}`, { class_name: r.class_name, section: r.section, stream: r.stream }));
+    await sb.from('classes').upsert(Array.from(classPairs.values()), { onConflict: 'class_name,section', ignoreDuplicates: true });
+
+    const { error } = await sb.from('students').upsert(csvRowsReady, { onConflict: 'roll_number' });
+    if (error) throw error;
+    setBusy(btn, false);
+    closeModal('csvModal');
+    toast(`Imported ${csvRowsReady.length} students successfully`, 'success');
+    await loadAllData();
+  } catch (err) {
+    setBusy(btn, false);
+    showAlert($('#csvAlert'), 'error', esc(friendlyError(err)));
+  }
+});
+
+/* =====================================================================
+   TESTS & QUESTION BUILDER
    ===================================================================== */
 async function loadQuizzes() {
   clearAlert($('#testsAlert'));
-  if (!state.quizzes.length) $('#testsList').innerHTML = loadingHTML('Loading tests…');
-  try {
-    const data = await fetchAll(() => sb.from('quizzes')
-      .select('*, questions(count), submissions(count)')
-      .order('created_at', { ascending: false }));
-    state.quizzes = data.map(q => ({
-      ...q,
-      qCount: (q.questions && q.questions[0] && q.questions[0].count) || 0,
-      sCount: (q.submissions && q.submissions[0] && q.submissions[0].count) || 0
-    }));
-    renderQuizzes();
-    populateResultsQuizSelect();
-    if (state.currentQuiz) {
-      const fresh = state.quizzes.find(q => q.id === state.currentQuiz.id);
-      if (fresh) { state.currentQuiz = fresh; renderBuilderHeader(); }
-    }
-  } catch (e) {
-    $('#testsList').innerHTML = '';
-    showAlert($('#testsAlert'), 'error', esc(friendlyError(e)));
+  const { data, error } = await sb.from('quizzes').select('*, questions(count), submissions(count)').order('created_at', { ascending: false });
+  if (error) return showAlert($('#testsAlert'), 'error', esc(friendlyError(error)));
+  state.quizzes = (data || []).map(q => ({
+    ...q,
+    class_name: q.class_name || '12th',
+    qCount: (q.questions && q.questions[0] && q.questions[0].count) || 0,
+    sCount: (q.submissions && q.submissions[0] && q.submissions[0].count) || 0
+  }));
+  renderQuizzes();
+  populateResultsQuizSelect();
+  if (state.currentQuiz) {
+    const f = state.quizzes.find(x => x.id === state.currentQuiz.id);
+    if (f) { state.currentQuiz = f; renderBuilderHeader(); }
   }
 }
 function quizStatus(q) {
@@ -1090,37 +1424,27 @@ function quizStatus(q) {
   if (!q.qCount) return { label: 'No questions', cls: 'badge-amber' };
   return { label: 'Live', cls: 'badge-green' };
 }
-function validityText(q) {
-  if (!q.expires_at) return 'Always active';
-  return (new Date(q.expires_at) <= new Date() ? 'Ended ' : 'Closes ') + fmtDateTime(q.expires_at);
-}
-function quizMetaHTML(q) {
-  return [
-    `${esc(q.stream)} · ${esc(q.subject)}`,
-    plural(q.qCount, 'question'),
-    q.duration_minutes ? `${q.duration_minutes} min` : 'No time limit',
-    esc(validityText(q)),
-    plural(q.sCount, 'submission')
-  ].map(s => `<span>${s}</span>`).join('');
-}
 function renderQuizzes() {
+  const cls = $('#testFilterClass').value;
   const st = $('#testFilterStream').value;
   const sub = $('#testFilterSubject').value;
   const term = $('#testSearch').value.trim().toLowerCase();
   const list = state.quizzes.filter(q =>
-    (!st || q.stream === st) && (!sub || q.subject === sub) && (!term || q.title.toLowerCase().includes(term)));
+    (!cls || q.class_name === cls) && (!st || q.stream === st) && (!sub || q.subject === sub) && (!term || q.title.toLowerCase().includes(term))
+  );
   const box = $('#testsList');
-  if (!state.quizzes.length) {
-    box.innerHTML = `<div class="empty"><h3>No tests yet</h3><p>Create your first test, then add questions to it.</p><button class="btn btn-primary" data-act="new">+ New test</button></div>`;
-    return;
-  }
-  if (!list.length) { box.innerHTML = `<div class="empty"><h3>No matching tests</h3><p>Try a different stream, subject or search.</p></div>`; return; }
+  if (!list.length) { box.innerHTML = `<div class="empty"><h3>No tests found</h3><p>Click "+ New test" to create one.</p></div>`; return; }
   box.innerHTML = list.map(q => {
     const s = quizStatus(q);
     return `<div class="row-item">
       <div class="ri-main">
         <div class="ri-title">${esc(q.title)} <span class="badge badge-dot ${s.cls}">${s.label}</span></div>
-        <div class="ri-meta">${quizMetaHTML(q)}</div>
+        <div class="ri-meta">
+          <span>${esc(q.class_name)} · ${esc(q.stream)} · ${esc(q.subject)}</span>
+          <span>${plural(q.qCount, 'question')}</span>
+          <span>${q.duration_minutes ? q.duration_minutes + ' min' : 'No time limit'}</span>
+          <span>${plural(q.sCount, 'submission')}</span>
+        </div>
       </div>
       <div class="ri-actions">
         <button class="btn btn-sm btn-primary" data-act="questions" data-id="${q.id}">Questions</button>
@@ -1132,901 +1456,262 @@ function renderQuizzes() {
     </div>`;
   }).join('');
 }
-$('#testsList').addEventListener('click', e => {
-  const b = e.target.closest('[data-act]'); if (!b) return;
-  if (b.dataset.act === 'new') { openTestModal(null); return; }
-  const q = state.quizzes.find(x => x.id === b.dataset.id); if (!q) return;
-  ({ questions: () => openBuilder(q.id), results: () => openResults(q.id), toggle: () => toggleQuiz(q, b),
-     edit: () => openTestModal(q), delete: () => deleteQuiz(q) })[b.dataset.act]();
+$('#testFilterClass').addEventListener('change', () => {
+  fillSelect($('#testFilterStream'), streamsForClass($('#testFilterClass').value), 'All streams');
+  fillSelect($('#testFilterSubject'), subjectsFor($('#testFilterClass').value, $('#testFilterStream').value), 'All subjects');
+  renderQuizzes();
 });
-$('#testFilterStream').addEventListener('change', e => { fillSubjects($('#testFilterSubject'), e.target.value, 'All subjects'); renderQuizzes(); });
+$('#testFilterStream').addEventListener('change', () => {
+  fillSelect($('#testFilterSubject'), subjectsFor($('#testFilterClass').value, $('#testFilterStream').value), 'All subjects');
+  renderQuizzes();
+});
 $('#testFilterSubject').addEventListener('change', renderQuizzes);
 $('#testSearch').addEventListener('input', renderQuizzes);
-$('#newTestBtn').addEventListener('click', () => openTestModal(null));
 
-/* ---- Test modal ---- */
-let editingQuizId = null;
-let originalDeadline = '';
-function openTestModal(quiz) {
-  editingQuizId = quiz ? quiz.id : null;
-  $('#testModalTitle').textContent = quiz ? 'Edit test' : 'Create a new test';
-  $('#testSaveBtn').textContent = quiz ? 'Save changes' : 'Create test';
-  const stream = quiz ? quiz.stream : ($('#testFilterStream').value || 'Science');
-  $('#tmStream').value = stream;
-  fillSubjects($('#tmSubject'), stream, 'Select subject');
-  $('#tmSubject').value = quiz ? quiz.subject : ($('#testFilterSubject').value && STREAMS[stream].includes($('#testFilterSubject').value) ? $('#testFilterSubject').value : '');
-  $('#tmTitle').value = quiz ? quiz.title : '';
-  $('#tmDuration').value = quiz && quiz.duration_minutes ? quiz.duration_minutes : '';
-  const hasDeadline = !!(quiz && quiz.expires_at);
-  $$('input[name="validity"]').forEach(r => { r.checked = r.value === (hasDeadline ? 'deadline' : 'permanent'); });
-  $('#tmDeadline').value = hasDeadline ? toLocalInput(new Date(quiz.expires_at)) : '';
-  originalDeadline = $('#tmDeadline').value;
-  updateDeadlineUI();
-  clearAlert($('#testModalAlert'));
-  openModal('testModal');
-  setTimeout(() => $('#tmTitle').focus(), 50);
-}
-function updateDeadlineUI() {
-  const isDeadline = $('input[name="validity"]:checked').value === 'deadline';
-  $('#tmDeadlineWrap').hidden = !isDeadline;
-  const v = $('#tmDeadline').value;
-  const d = v ? new Date(v) : null;
-  $('#tmDeadlineHint').textContent = d && !isNaN(d)
-    ? `Closes on ${d.toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })}`
-    : 'Pick a quick option or choose a custom date and time.';
-}
-$('#tmStream').addEventListener('change', e => fillSubjects($('#tmSubject'), e.target.value, 'Select subject'));
-$$('input[name="validity"]').forEach(r => r.addEventListener('change', updateDeadlineUI));
-$('#tmDeadline').addEventListener('input', updateDeadlineUI);
-$$('#tmDeadlineWrap [data-days]').forEach(b => b.addEventListener('click', () => {
-  const d = new Date(Date.now() + Number(b.dataset.days) * 86400000);
-  $('#tmDeadline').value = toLocalInput(d);
-  updateDeadlineUI();
-}));
-$('#testForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const alertEl = $('#testModalAlert'); clearAlert(alertEl);
-  const title = $('#tmTitle').value.trim();
-  const stream = $('#tmStream').value;
-  const subject = $('#tmSubject').value;
-  const durRaw = $('#tmDuration').value.trim();
-  const isDeadline = $('input[name="validity"]:checked').value === 'deadline';
-  const deadlineRaw = $('#tmDeadline').value;
-
-  if (!subject || !STREAMS[stream].includes(subject)) return showAlert(alertEl, 'error', 'Please select a subject.');
-  if (!title) return showAlert(alertEl, 'error', 'Please enter a test title.');
-  let duration = null;
-  if (durRaw) {
-    duration = Number(durRaw);
-    if (!Number.isInteger(duration) || duration < 1 || duration > 600) return showAlert(alertEl, 'error', 'Duration must be a whole number of minutes between 1 and 600.');
-  }
-  let expiresAt = null;
-  if (isDeadline) {
-    if (!deadlineRaw) return showAlert(alertEl, 'error', 'Please choose a deadline, or select “Always active”.');
-    const d = new Date(deadlineRaw);
-    if (isNaN(d)) return showAlert(alertEl, 'error', 'The deadline is not a valid date.');
-    if ((!editingQuizId || deadlineRaw !== originalDeadline) && d <= new Date()) return showAlert(alertEl, 'error', 'The deadline must be in the future.');
-    expiresAt = d.toISOString();
-  }
-  const payload = { title, stream, subject, duration_minutes: duration, expires_at: expiresAt };
-  const btn = $('#testSaveBtn');
-  setBusy(btn, true, 'Saving…');
-  try {
-    const res = editingQuizId
-      ? await sb.from('quizzes').update(payload).eq('id', editingQuizId).select().single()
-      : await sb.from('quizzes').insert(payload).select().single();
-    if (res.error) throw res.error;
-    const wasNew = !editingQuizId;
-    setBusy(btn, false);
-    closeModal('testModal');
-    await loadQuizzes();
-    if (wasNew) { toast('Test created — now add questions', 'success'); openBuilder(res.data.id); }
-    else toast('Test updated', 'success');
-  } catch (err) {
-    showAlert(alertEl, 'error', esc(friendlyError(err)));
-    setBusy(btn, false);
-  }
+$('#testsList').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const q = state.quizzes.find(x => x.id === b.dataset.id); if (!q) return;
+  ({
+    questions: () => openBuilder(q.id),
+    results: () => { state.resultsQuizId = q.id; showTab('results'); loadResults(); },
+    toggle: async () => { await sb.from('quizzes').update({ is_active: !q.is_active }).eq('id', q.id); toast(q.is_active ? 'Paused' : 'Activated', 'success'); loadQuizzes(); },
+    edit: () => openTestModal(q),
+    delete: async () => {
+      if (!(await confirmDialog({ title: 'Delete test?', message: `Delete "${q.title}" permanently?`, okText: 'Delete' }))) return;
+      await sb.from('quizzes').delete().eq('id', q.id); toast('Test deleted', 'success'); loadQuizzes();
+    }
+  })[b.dataset.act]();
 });
 
-async function toggleQuiz(q, btn) {
-  if (btn) setBusy(btn, true, q.is_active ? 'Pausing…' : 'Activating…');
-  const { error } = await sb.from('quizzes').update({ is_active: !q.is_active }).eq('id', q.id);
-  if (btn) setBusy(btn, false);
-  if (error) { toast(friendlyError(error), 'error'); return; }
-  toast(q.is_active ? 'Test paused' : 'Test activated', 'success');
-  loadQuizzes();
+let editingQuizId = null;
+function syncTestModalStreams(selStream, selSub) {
+  const cls = $('#tmClass').value;
+  fillSelect($('#tmStream'), streamsForClass(cls), '');
+  if (selStream) $('#tmStream').value = selStream;
+  fillSelect($('#tmSubject'), subjectsFor(cls, $('#tmStream').value), '');
+  if (selSub) $('#tmSubject').value = selSub;
 }
-async function deleteQuiz(q) {
-  const ok = await confirmDialog({
-    title: 'Delete this test?',
-    message: `“${q.title}” and its ${plural(q.qCount, 'question')} and ${plural(q.sCount, 'submission')} will be permanently deleted.`,
-    okText: 'Delete test'
-  });
-  if (!ok) return;
-  const { error } = await sb.from('quizzes').delete().eq('id', q.id);
-  if (error) { toast(friendlyError(error), 'error'); return; }
-  removeQuizFolder(q.id);
-  if (state.currentQuiz && state.currentQuiz.id === q.id) closeBuilder();
-  if (state.resultsQuizId === q.id) { state.resultsQuizId = ''; state.results = []; }
-  toast('Test deleted', 'success');
-  loadQuizzes();
-}
-async function removeQuizFolder(quizId) {
-  try {
-    const { data } = await sb.storage.from(BUCKET).list(quizId, { limit: 1000 });
-    if (data && data.length) await sb.storage.from(BUCKET).remove(data.map(f => `${quizId}/${f.name}`));
-  } catch (_) {}
-}
-function storagePathFromUrl(url) {
-  if (!url) return null;
-  const marker = `/object/public/${BUCKET}/`;
-  const i = url.indexOf(marker);
-  return i >= 0 ? decodeURIComponent(url.slice(i + marker.length).split('?')[0]) : null;
-}
-function removeImageByUrl(url) {
-  const p = storagePathFromUrl(url);
-  if (p) sb.storage.from(BUCKET).remove([p]).catch(() => {});
-}
+$('#tmClass').addEventListener('change', () => syncTestModalStreams());
+$('#tmStream').addEventListener('change', () => fillSelect($('#tmSubject'), subjectsFor($('#tmClass').value, $('#tmStream').value), ''));
+$$('input[name="validity"]').forEach(r => r.addEventListener('change', () => { $('#tmDeadlineWrap').hidden = $('input[name="validity"]:checked').value !== 'deadline'; }));
+$$('#tmDeadlineWrap [data-days]').forEach(b => b.addEventListener('click', () => { $('#tmDeadline').value = toLocalInput(new Date(Date.now() + Number(b.dataset.days) * 86400000)); }));
 
-/* =====================================================================
-   QUESTION BUILDER
-   ===================================================================== */
-function openBuilder(quizId) {
-  const q = state.quizzes.find(x => x.id === quizId);
-  if (!q) return;
-  showTab('tests');
-  state.currentQuiz = q;
-  state.questions = [];
-  $('#testsListView').hidden = true;
-  $('#builderView').hidden = false;
-  clearAlert($('#builderAlert'));
-  renderBuilderHeader();
-  loadQuestions();
+function openTestModal(quiz) {
+  editingQuizId = quiz ? quiz.id : null;
+  $('#testModalTitle').textContent = quiz ? 'Edit Test' : 'Create New Test';
+  $('#testSaveBtn').textContent = quiz ? 'Save Changes' : 'Create Test';
+  fillSelect($('#tmClass'), uniqueClasses(), '');
+  if (quiz) $('#tmClass').value = quiz.class_name;
+  syncTestModalStreams(quiz ? quiz.stream : null, quiz ? quiz.subject : null);
+  $('#tmTitle').value = quiz ? quiz.title : '';
+  $('#tmDuration').value = quiz && quiz.duration_minutes ? quiz.duration_minutes : '';
+  const hasDl = !!(quiz && quiz.expires_at);
+  $$('input[name="validity"]').forEach(r => { r.checked = r.value === (hasDl ? 'deadline' : 'permanent'); });
+  $('#tmDeadlineWrap').hidden = !hasDl;
+  $('#tmDeadline').value = hasDl ? toLocalInput(new Date(quiz.expires_at)) : '';
+  clearAlert($('#testModalAlert'));
+  openModal('testModal');
 }
-function closeBuilder() {
-  state.currentQuiz = null;
-  state.questions = [];
-  $('#builderView').hidden = true;
-  $('#testsListView').hidden = false;
+$('#newTestBtn').addEventListener('click', () => openTestModal(null));
+$('#testForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const payload = {
+    class_name: $('#tmClass').value,
+    stream: $('#tmStream').value,
+    subject: $('#tmSubject').value,
+    title: $('#tmTitle').value.trim(),
+    duration_minutes: $('#tmDuration').value ? Number($('#tmDuration').value) : null,
+    expires_at: $('input[name="validity"]:checked').value === 'deadline' && $('#tmDeadline').value ? new Date($('#tmDeadline').value).toISOString() : null
+  };
+  if (!payload.title || !payload.subject) return showAlert($('#testModalAlert'), 'error', 'Title and Subject are required.');
+  const btn = $('#testSaveBtn'); setBusy(btn, true, 'Saving…');
+  const res = editingQuizId
+    ? await sb.from('quizzes').update(payload).eq('id', editingQuizId).select().single()
+    : await sb.from('quizzes').insert(payload).select().single();
+  setBusy(btn, false);
+  if (res.error) return showAlert($('#testModalAlert'), 'error', esc(friendlyError(res.error)));
+  closeModal('testModal');
+  await loadQuizzes();
+  if (!editingQuizId) openBuilder(res.data.id);
+  toast(editingQuizId ? 'Test updated' : 'Test created', 'success');
+});
+
+/* Builder */
+function openBuilder(quizId) {
+  state.currentQuiz = state.quizzes.find(x => x.id === quizId);
+  if (!state.currentQuiz) return;
+  showTab('tests');
+  $('#testsListView').hidden = true; $('#builderView').hidden = false;
+  renderBuilderHeader(); loadQuestions();
 }
 function renderBuilderHeader() {
   const q = state.currentQuiz; if (!q) return;
   const s = quizStatus(q);
-  $('#builderHeader').innerHTML = `
-    <div class="ri-title" style="font-size:17px">${esc(q.title)} <span class="badge badge-dot ${s.cls}">${s.label}</span></div>
-    <div class="ri-meta">${quizMetaHTML(q)}</div>`;
+  $('#builderHeader').innerHTML = `<div class="ri-title" style="font-size:17px">${esc(q.title)} <span class="badge badge-dot ${s.cls}">${s.label}</span></div>
+    <div class="ri-meta"><span>${esc(q.class_name)} · ${esc(q.stream)} · ${esc(q.subject)}</span><span>${plural(q.qCount, 'question')}</span></div>`;
 }
-$('#builderBack').addEventListener('click', () => { closeBuilder(); renderQuizzes(); });
+$('#builderBack').addEventListener('click', () => { state.currentQuiz = null; $('#builderView').hidden = true; $('#testsListView').hidden = false; renderQuizzes(); });
 $('#builderEdit').addEventListener('click', () => state.currentQuiz && openTestModal(state.currentQuiz));
-$('#builderResults').addEventListener('click', () => state.currentQuiz && openResults(state.currentQuiz.id));
+$('#builderResults').addEventListener('click', () => { if (!state.currentQuiz) return; state.resultsQuizId = state.currentQuiz.id; showTab('results'); loadResults(); });
 $('#addQuestionBtn').addEventListener('click', () => openQuestionModal(null));
 $('#importDocxBtn').addEventListener('click', () => openImportModal());
 
 async function loadQuestions() {
-  const quiz = state.currentQuiz; if (!quiz) return;
-  const box = $('#questionsList');
-  if (!state.questions.length) box.innerHTML = `<div class="card">${loadingHTML('Loading questions…')}</div>`;
-  try {
-    const { data, error } = await sb.from('questions').select('*').eq('quiz_id', quiz.id)
-      .order('created_at', { ascending: true }).order('id', { ascending: true });
-    if (error) throw error;
-    if (!state.currentQuiz || state.currentQuiz.id !== quiz.id) return;
-    state.questions = data || [];
-    quiz.qCount = state.questions.length;
-    renderBuilderHeader();
-    renderQuestions();
-  } catch (e) {
-    box.innerHTML = '';
-    showAlert($('#builderAlert'), 'error', esc(friendlyError(e)));
-  }
-}
-function questionMode(q) {
-  if (q.image_url) return LETTERS.some(L => (q['option_' + L.toLowerCase()] || '').trim()) ? 2 : 3;
-  return 1;
-}
-function renderQuestions() {
+  if (!state.currentQuiz) return;
+  const { data, error } = await sb.from('questions').select('*').eq('quiz_id', state.currentQuiz.id).order('created_at');
+  if (error) return showAlert($('#builderAlert'), 'error', esc(friendlyError(error)));
+  state.questions = data || [];
+  state.currentQuiz.qCount = state.questions.length;
+  renderBuilderHeader();
   const box = $('#questionsList');
   if (!state.questions.length) {
-    box.innerHTML = `<div class="card empty"><h3>No questions yet</h3><p>Use the AI Paper Prompt to generate a CBSE test, import a Word (.docx) file, or add questions manually.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-blue" data-qact="prompt">AI Paper Prompt</button><button class="btn" data-qact="import">Import DOCX / Paste</button><button class="btn btn-primary" data-qact="add">+ Add question</button></div></div>`;
+    box.innerHTML = `<div class="card empty"><h3>No questions yet</h3><p>Add manually, import DOCX/Text, or generate via AI Paper Prompt.</p></div>`;
     return;
   }
-  box.innerHTML = state.questions.map((q, i) => {
-    const mode = questionMode(q);
-    const opts = LETTERS.map(L => {
-      const text = (q['option_' + L.toLowerCase()] || '').trim();
-      const correct = q.correct_option === L;
-      return `<div class="opt ${correct ? 'opt-correct' : ''}">
-        <span class="opt-letter">${L}</span>
-        <span>${text ? esc(text) : `<span class="muted">Option ${L}${mode === 3 ? ' (in photo)' : ''}</span>`}</span>
-        ${correct ? '<span class="opt-tag">Correct</span>' : ''}
-      </div>`;
-    }).join('');
-    return `<article class="card q-card">
+  box.innerHTML = state.questions.map((q, i) => `
+    <article class="card q-card">
       <div class="q-head">
         <span class="q-num">Q${i + 1}</span>
-        <span class="badge badge-gray">${MODE_LABELS[mode]}</span>
         <span class="spacer"></span>
         <button class="btn btn-sm" data-qact="edit" data-id="${q.id}">Edit</button>
-        <button class="btn btn-sm btn-danger" data-qact="delete" data-id="${q.id}">Delete</button>
+        <button class="btn btn-sm btn-danger" data-qact="del" data-id="${q.id}">Delete</button>
       </div>
-      ${q.image_url ? `<button type="button" class="q-img-btn" data-zoom="${esc(q.image_url)}" aria-label="Enlarge image"><img src="${esc(q.image_url)}" alt="Question ${i + 1} image" loading="lazy"></button>` : ''}
+      ${q.image_url ? `<button type="button" class="q-img-btn" data-zoom="${esc(q.image_url)}"><img src="${esc(q.image_url)}" alt=""></button>` : ''}
       ${q.question_text ? `<div class="q-text">${esc(q.question_text)}</div>` : ''}
-      <div class="opt-grid">${opts}</div>
-    </article>`;
-  }).join('') + `<div class="row"><button class="btn" data-qact="add">+ Add another question</button><button class="btn" data-qact="import">Import DOCX / Paste</button><button class="btn btn-blue" data-qact="prompt">AI Paper Prompt</button></div>`;
+      <div class="opt-grid">
+        ${LETTERS.map(L => `<div class="opt ${q.correct_option === L ? 'opt-correct' : ''}"><span class="opt-letter">${L}</span><span>${esc(q['option_' + L.toLowerCase()] || 'Option ' + L)}</span>${q.correct_option === L ? '<span class="opt-tag">Correct</span>' : ''}</div>`).join('')}
+      </div>
+    </article>`).join('');
 }
-$('#questionsList').addEventListener('click', e => {
+$('#questionsList').addEventListener('click', async e => {
   const b = e.target.closest('[data-qact]'); if (!b) return;
-  if (b.dataset.qact === 'add') { openQuestionModal(null); return; }
-  if (b.dataset.qact === 'import') { openImportModal(); return; }
-  if (b.dataset.qact === 'prompt') { openAiPromptModal(); return; }
   const q = state.questions.find(x => x.id === b.dataset.id); if (!q) return;
   if (b.dataset.qact === 'edit') openQuestionModal(q);
-  if (b.dataset.qact === 'delete') deleteQuestion(q);
-});
-
-/* =====================================================================
-   AUTOMATIC DOCX / TEXT BULK IMPORTER
-   ===================================================================== */
-let parsedQuestions = [];
-
-function openImportModal() {
-  parsedQuestions = [];
-  $('#impRawText').value = '';
-  $('#impSourceStep').hidden = false;
-  $('#impReviewStep').hidden = true;
-  $('#impParseBtn').hidden = false;
-  $('#impSaveAllBtn').hidden = true;
-  clearAlert($('#impStep1Alert'));
-  clearAlert($('#impStep2Alert'));
-  openModal('importModal');
-}
-
-$('#impPickDocx').addEventListener('click', () => $('#impDocxFile').click());
-$('#impDocxFile').addEventListener('change', async e => {
-  const file = e.target.files && e.target.files[0];
-  e.target.value = '';
-  if (!file) return;
-  const alertEl = $('#impStep1Alert');
-  clearAlert(alertEl);
-  if (!window.mammoth) {
-    showAlert(alertEl, 'error', 'DOCX reader failed to load. Please check your internet connection or paste the text below.');
-    return;
-  }
-  showAlert(alertEl, 'info', '<span class="spinner"></span> Reading Word (.docx) file…');
-  try {
-    const arrayBuffer = await file.arrayBuffer();
-    const result = await mammoth.extractRawText({ arrayBuffer });
-    const text = (result.value || '').trim();
-    if (!text) {
-      showAlert(alertEl, 'error', 'This Word document appears to be empty or contains only scanned images.');
-      return;
-    }
-    $('#impRawText').value = text;
-    clearAlert(alertEl);
-    runParser();
-  } catch (err) {
-    showAlert(alertEl, 'error', 'Could not read .docx file: ' + esc(err.message || 'Invalid Word file'));
+  else if (await confirmDialog({ title: 'Delete question?', message: 'Remove this question?', okText: 'Delete' })) {
+    await sb.from('questions').delete().eq('id', q.id); toast('Deleted', 'success'); loadQuestions(); loadQuizzes();
   }
 });
 
-function parseMcqBlock(rawText) {
-  const lines = rawText.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
-  const questions = [];
-  let cur = null;
-  let lastOpt = null;
-
-  const optStartRe = /^(?:[\(\[]?\s*([A-Da-d])\s*[\)\].:-])\s*(.+)$/;
-  const inlineOptRe = /[\(\[]?([A-Da-d])[\)\].]\s*([^()[\]]+?)(?=\s+[\(\[]?[B-Db-d][\)\].]|\s*$)/g;
-  const ansRe = /^(?:ans(?:wer)?|correct(?:\s*answer|\s*option)?)\s*[:=\-]\s*[\(\[]?\s*([A-Da-d])\s*[\)\]]?\.?$/i;
-  const qNumRe = /^(?:Q(?:uestion)?\s*\.?\s*)?\d+\s*[\).:-]\s*(.+)$/i;
-
-  function pushCurrent() {
-    if (!cur) return;
-    if (cur.question_text && (cur.A || cur.B || cur.C || cur.D)) {
-      questions.push(cur);
-    }
-    cur = null;
-    lastOpt = null;
-  }
-
-  for (const line of lines) {
-    const ansMatch = line.match(ansRe);
-    if (ansMatch && cur) {
-      cur.correct = ansMatch[1].toUpperCase();
-      continue;
-    }
-
-    if (cur && /\(?A\)?[\).]\s*.+\(?B\)?[\).]\s*/i.test(line)) {
-      let m;
-      inlineOptRe.lastIndex = 0;
-      let matchedAny = false;
-      while ((m = inlineOptRe.exec(line)) !== null) {
-        const L = m[1].toUpperCase();
-        cur[L] = m[2].trim();
-        lastOpt = L;
-        matchedAny = true;
-      }
-      if (matchedAny) continue;
-    }
-
-    const optMatch = line.match(optStartRe);
-    if (optMatch && cur) {
-      const L = optMatch[1].toUpperCase();
-      cur[L] = optMatch[2].trim();
-      lastOpt = L;
-      continue;
-    }
-
-    const qMatch = line.match(qNumRe);
-    if (qMatch) {
-      pushCurrent();
-      cur = { question_text: qMatch[1].trim(), A: '', B: '', C: '', D: '', correct: '' };
-      continue;
-    }
-
-    if (cur && cur.A && cur.B && cur.C && cur.D) {
-      pushCurrent();
-      cur = { question_text: line, A: '', B: '', C: '', D: '', correct: '' };
-      continue;
-    }
-
-    if (!cur) {
-      cur = { question_text: line, A: '', B: '', C: '', D: '', correct: '' };
-    } else if (lastOpt) {
-      cur[lastOpt] += ' ' + line;
-    } else {
-      cur.question_text += '\n' + line;
-    }
-  }
-  pushCurrent();
-  return questions;
+/* Question Modal */
+let qmEditId = null, qmMode = 1, qmNewBlob = null, qmExistingUrl = null;
+function setQMode(m) {
+  qmMode = m;
+  $$('#qmModeSeg button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.mode) === m)));
+  $('#qmImageWrap').hidden = m === 1;
+  $('#qmOptionsWrap').hidden = m === 3;
 }
+$('#qmModeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setQMode(Number(b.dataset.mode)); });
+$$('#qmImageWrap [data-pick]').forEach(b => b.addEventListener('click', () => (b.dataset.pick === 'camera' ? $('#qmFileCamera') : $('#qmFileGallery')).click()));
+['qmFileGallery', 'qmFileCamera'].forEach(id => $('#' + id).addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  qmNewBlob = f; $('#qmPreviewImg').src = URL.createObjectURL(f); $('#qmPreviewInfo').textContent = f.name;
+  $('#qmPreviewWrap').hidden = false; $('#qmDrop').hidden = true;
+}));
+$('#qmRemoveImg').addEventListener('click', () => { qmNewBlob = null; qmExistingUrl = null; $('#qmPreviewWrap').hidden = true; $('#qmDrop').hidden = false; });
 
-function runParser() {
-  const raw = $('#impRawText').value.trim();
-  const alertEl = $('#impStep1Alert');
-  clearAlert(alertEl);
-  if (!raw) {
-    showAlert(alertEl, 'error', 'Please upload a .docx file or paste your questions first.');
-    return;
-  }
-  const list = parseMcqBlock(raw);
-  if (!list.length) {
-    showAlert(alertEl, 'error', 'Could not detect any MCQs. Make sure each question has options labeled A, B, C, D.');
-    return;
-  }
-  parsedQuestions = list;
-  $('#impSourceStep').hidden = true;
-  $('#impReviewStep').hidden = false;
-  $('#impParseBtn').hidden = true;
-  $('#impSaveAllBtn').hidden = false;
-  renderImportPreview();
-}
-
-function renderImportPreview() {
-  const missingCount = parsedQuestions.filter(q => !q.correct).length;
-  $('#impCountLabel').textContent = `${plural(parsedQuestions.length, 'question')} ready` +
-    (missingCount ? ` · ${missingCount} need correct answer` : ' · All answers selected ✓');
-
-  $('#impPreviewList').innerHTML = parsedQuestions.map((q, idx) => `
-    <div class="imp-card ${!q.correct ? 'missing-ans' : ''}" data-idx="${idx}">
-      <div class="row" style="justify-content:space-between">
-        <span class="q-num">Q${idx + 1}</span>
-        <span class="badge ${q.correct ? 'badge-green' : 'badge-amber'}">${q.correct ? 'Answer: ' + q.correct : 'Select correct answer'}</span>
-        <span class="spacer"></span>
-        <button type="button" class="btn btn-sm btn-danger" data-imprem="${idx}">Remove</button>
-      </div>
-      <div style="font-weight:500;white-space:pre-wrap">${esc(q.question_text)}</div>
-      <div class="imp-opts">
-        ${LETTERS.map(L => `
-          <button type="button" class="imp-opt-btn ${q.correct === L ? 'selected' : ''}" data-impans="${idx}:${L}">
-            <span class="tag-l">${L}</span>
-            <span>${q[L] ? esc(q[L]) : '<em class="muted">(empty option)</em>'}</span>
-          </button>
-        `).join('')}
-      </div>
-    </div>
-  `).join('');
-}
-
-$('#impPreviewList').addEventListener('click', e => {
-  const ansBtn = e.target.closest('[data-impans]');
-  if (ansBtn) {
-    const [idx, letter] = ansBtn.dataset.impans.split(':');
-    parsedQuestions[Number(idx)].correct = letter;
-    clearAlert($('#impStep2Alert'));
-    renderImportPreview();
-    return;
-  }
-  const remBtn = e.target.closest('[data-imprem]');
-  if (remBtn) {
-    parsedQuestions.splice(Number(remBtn.dataset.imprem), 1);
-    if (!parsedQuestions.length) {
-      $('#impBackToSource').click();
-    } else {
-      renderImportPreview();
-    }
-  }
-});
-
-$('#impParseBtn').addEventListener('click', runParser);
-$('#impBackToSource').addEventListener('click', () => {
-  $('#impSourceStep').hidden = false;
-  $('#impReviewStep').hidden = true;
-  $('#impParseBtn').hidden = false;
-  $('#impSaveAllBtn').hidden = true;
-});
-
-$('#impSaveAllBtn').addEventListener('click', async () => {
-  const quiz = state.currentQuiz;
-  if (!quiz) return;
-  const alertEl = $('#impStep2Alert');
-  clearAlert(alertEl);
-
-  const unansweredIdx = parsedQuestions.findIndex(q => !q.correct);
-  if (unansweredIdx !== -1) {
-    showAlert(alertEl, 'error', `Please select the correct answer (A, B, C, or D) for Question ${unansweredIdx + 1}.`);
-    const card = $(`.imp-card[data-idx="${unansweredIdx}"]`);
-    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    return;
-  }
-
-  const incompleteIdx = parsedQuestions.findIndex(q => !q.A || !q.B || !q.C || !q.D);
-  if (incompleteIdx !== -1) {
-    showAlert(alertEl, 'error', `Question ${incompleteIdx + 1} is missing one or more options (A–D). Please check your document.`);
-    return;
-  }
-
-  const btn = $('#impSaveAllBtn');
-  setBusy(btn, true, `Saving ${parsedQuestions.length} questions…`);
-  try {
-    const rows = parsedQuestions.map(q => ({
-      quiz_id: quiz.id,
-      question_text: q.question_text,
-      image_url: null,
-      option_a: q.A,
-      option_b: q.B,
-      option_c: q.C,
-      option_d: q.D,
-      correct_option: q.correct
-    }));
-    const { error } = await sb.from('questions').insert(rows);
-    if (error) throw error;
-
-    setBusy(btn, false);
-    closeModal('importModal');
-    toast(`Added ${plural(rows.length, 'question')} to ${quiz.title}`, 'success');
-    await loadQuestions();
-    loadQuizzes();
-  } catch (err) {
-    setBusy(btn, false);
-    showAlert(alertEl, 'error', esc(friendlyError(err)));
-  }
-});
-
-/* ---- Single Question Modal ---- */
-const qm = { mode: 1, editingId: null, existingUrl: null, newBlob: null, previewUrl: null, info: '', removeExisting: false, originalCorrect: null, busy: false, compressing: false };
-const MODE_HINTS = {
-  1: 'Type the question and all four options.',
-  2: 'Upload a photo of the question (diagram, equation, passage) and type the four options.',
-  3: 'Upload one photo that already contains the question and options A–D.'
-};
-function resetQuestionImage() {
-  if (qm.previewUrl) URL.revokeObjectURL(qm.previewUrl);
-  qm.previewUrl = null; qm.newBlob = null; qm.info = ''; qm.removeExisting = false;
-}
-function openQuestionModal(question) {
-  resetQuestionImage();
-  qm.editingId = question ? question.id : null;
-  qm.existingUrl = question ? question.image_url : null;
-  qm.originalCorrect = question ? question.correct_option : null;
-  const idx = question ? state.questions.indexOf(question) + 1 : state.questions.length + 1;
-  $('#qmTitle').textContent = question ? `Edit question ${idx}` : `Add question ${idx}`;
-  $('#qmText').value = question ? (question.question_text || '') : '';
-  LETTERS.forEach(L => { $('#qmOpt' + L).value = question ? (question['option_' + L.toLowerCase()] || '') : ''; });
-  $$('input[name="qmCorrect"]').forEach(r => { r.checked = !!question && r.value === question.correct_option; });
-  $('#qmSaveNextBtn').hidden = !!question;
-  const hint = $('#qmCorrectHint');
-  if (question && state.currentQuiz && state.currentQuiz.sCount > 0) {
-    hint.hidden = false;
-    hint.textContent = `${plural(state.currentQuiz.sCount, 'student')} already submitted. Changing the correct option re-scores their results automatically.`;
-  } else hint.hidden = true;
-  setQMode(question ? questionMode(question) : (qm.lastMode || 1));
-  renderImagePreview();
+function openQuestionModal(q) {
+  qmEditId = q ? q.id : null; qmNewBlob = null; qmExistingUrl = q ? q.image_url : null;
+  $('#qmTitle').textContent = q ? 'Edit Question' : 'Add Question';
+  $('#qmText').value = q ? (q.question_text || '') : '';
+  LETTERS.forEach(L => $('#qmOpt' + L).value = q ? (q['option_' + L.toLowerCase()] || '') : '');
+  $$('input[name="qmCorrect"]').forEach(r => r.checked = !!q && r.value === q.correct_option);
+  $('#qmPreviewWrap').hidden = !qmExistingUrl; $('#qmDrop').hidden = !!qmExistingUrl;
+  if (qmExistingUrl) $('#qmPreviewImg').src = qmExistingUrl;
+  setQMode(qmExistingUrl ? (q.option_a ? 2 : 3) : 1);
   clearAlert($('#qmAlert'));
   openModal('questionModal');
 }
-function setQMode(m) {
-  qm.mode = m; qm.lastMode = m;
-  $$('#qmModeSeg button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.mode) === m)));
-  $('#qmModeHint').textContent = MODE_HINTS[m];
-  $('#qmImageWrap').hidden = m === 1;
-  $('#qmOptionsWrap').hidden = m === 3;
-  $('#qmMode3Note').hidden = m !== 3;
-  $('#qmTextLabel').innerHTML = m === 1 ? 'Question text' : 'Question text <span class="muted">(optional — shown above the photo)</span>';
-  $('#qmText').placeholder = m === 1 ? 'Type the question…' : 'e.g. Refer to the figure and answer the question.';
-}
-$('#qmModeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setQMode(Number(b.dataset.mode)); });
-
-function renderImagePreview() {
-  const url = qm.previewUrl || (!qm.removeExisting ? qm.existingUrl : null);
-  $('#qmPreviewWrap').hidden = !url;
-  $('#qmDrop').hidden = !!url;
-  if (url) {
-    $('#qmPreviewImg').src = url;
-    $('#qmPreviewInfo').textContent = qm.newBlob ? `Compressed ${qm.info} · ready to upload` : 'Current photo';
-  } else {
-    $('#qmPreviewImg').removeAttribute('src');
+async function saveQuestion(addNext) {
+  const correct = $('input[name="qmCorrect"]:checked')?.value;
+  if (!correct) return showAlert($('#qmAlert'), 'error', 'Select the correct option.');
+  let imageUrl = qmExistingUrl;
+  if (qmMode !== 1 && qmNewBlob) {
+    const path = `${state.currentQuiz.id}/${uid()}.jpg`;
+    const { error } = await sb.storage.from(BUCKET).upload(path, qmNewBlob, { contentType: qmNewBlob.type || 'image/jpeg' });
+    if (error) return showAlert($('#qmAlert'), 'error', esc(error.message));
+    imageUrl = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
   }
+  const payload = {
+    question_text: $('#qmText').value.trim() || null,
+    image_url: qmMode === 1 ? null : imageUrl,
+    option_a: qmMode === 3 ? null : $('#qmOptA').value.trim(),
+    option_b: qmMode === 3 ? null : $('#qmOptB').value.trim(),
+    option_c: qmMode === 3 ? null : $('#qmOptC').value.trim(),
+    option_d: qmMode === 3 ? null : $('#qmOptD').value.trim(),
+    correct_option: correct
+  };
+  const res = qmEditId
+    ? await sb.from('questions').update(payload).eq('id', qmEditId)
+    : await sb.from('questions').insert({ ...payload, quiz_id: state.currentQuiz.id });
+  if (res.error) return showAlert($('#qmAlert'), 'error', esc(friendlyError(res.error)));
+  toast(qmEditId ? 'Updated' : 'Added', 'success');
+  await loadQuestions(); loadQuizzes();
+  if (addNext) openQuestionModal(null); else closeModal('questionModal');
 }
-$('#qmPreviewImg').addEventListener('click', () => { const s = $('#qmPreviewImg').src; if (s) openZoom(s); });
-$$('#qmImageWrap [data-pick]').forEach(b => b.addEventListener('click', () => {
-  (b.dataset.pick === 'camera' ? $('#qmFileCamera') : $('#qmFileGallery')).click();
-}));
-['qmFileGallery', 'qmFileCamera'].forEach(id => {
-  document.getElementById(id).addEventListener('change', e => {
-    const f = e.target.files && e.target.files[0];
-    e.target.value = '';
-    if (f) handleImageFile(f);
-  });
-});
-$('#qmRemoveImg').addEventListener('click', () => {
-  if (qm.previewUrl) URL.revokeObjectURL(qm.previewUrl);
-  qm.previewUrl = null; qm.newBlob = null; qm.info = '';
-  qm.removeExisting = true;
-  renderImagePreview();
-});
-const drop = $('#qmDrop');
-['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
-['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
-drop.addEventListener('drop', e => { const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleImageFile(f); });
-document.addEventListener('paste', e => {
-  if ($('#questionModal').hidden || qm.mode === 1) return;
-  const item = Array.from((e.clipboardData && e.clipboardData.items) || []).find(i => i.type.startsWith('image/'));
-  if (item) { e.preventDefault(); handleImageFile(item.getAsFile()); }
-});
-
-async function handleImageFile(file) {
-  const alertEl = $('#qmAlert');
-  const looksImage = (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name || '');
-  if (!looksImage) { showAlert(alertEl, 'error', 'Please choose an image file (JPG, PNG or WEBP).'); return; }
-  if (file.size > 40 * 1024 * 1024) { showAlert(alertEl, 'error', 'This image is larger than 40 MB. Please choose a smaller photo.'); return; }
-  qm.compressing = true;
-  $('#qmSaveBtn').disabled = true; $('#qmSaveNextBtn').disabled = true;
-  showAlert(alertEl, 'info', '<span class="spinner"></span> Compressing photo…');
-  try {
-    const { blob, width, height } = await compressImage(file);
-    if (qm.previewUrl) URL.revokeObjectURL(qm.previewUrl);
-    qm.newBlob = blob;
-    qm.previewUrl = URL.createObjectURL(blob);
-    qm.info = `${fmtBytes(file.size)} → ${fmtBytes(blob.size)} · ${width}×${height}px`;
-    qm.removeExisting = false;
-    renderImagePreview();
-    clearAlert(alertEl);
-  } catch (err) {
-    showAlert(alertEl, 'error', esc(err.message || 'Could not process this image.'));
-  } finally {
-    qm.compressing = false;
-    $('#qmSaveBtn').disabled = false; $('#qmSaveNextBtn').disabled = false;
-  }
-}
-
-function loadImageElement(file) {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => resolve({ img, url });
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('This photo could not be opened. Please use a JPG or PNG image.')); };
-    img.src = url;
-  });
-}
-async function compressImage(file, targetBytes = TARGET_IMAGE_BYTES, maxDim = MAX_IMAGE_DIMENSION) {
-  const { img, url } = await loadImageElement(file);
-  try {
-    let w = img.naturalWidth, h = img.naturalHeight;
-    if (!w || !h) throw new Error('This image appears to be empty.');
-    const scale = Math.min(1, maxDim / Math.max(w, h));
-    w = Math.max(1, Math.round(w * scale));
-    h = Math.max(1, Math.round(h * scale));
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    let quality = 0.86;
-    let blob = null;
-    for (let attempt = 0; attempt < 14; attempt++) {
-      canvas.width = w; canvas.height = h;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, w, h);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, w, h);
-      blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
-      if (!blob) throw new Error('Your browser could not compress this image.');
-      if (blob.size <= targetBytes) break;
-      if (quality > 0.56) quality = Math.round((quality - 0.1) * 100) / 100;
-      else { w = Math.max(1, Math.round(w * 0.85)); h = Math.max(1, Math.round(h * 0.85)); }
-    }
-    return { blob, width: w, height: h };
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
 $('#questionForm').addEventListener('submit', e => { e.preventDefault(); saveQuestion(false); });
 $('#qmSaveNextBtn').addEventListener('click', () => saveQuestion(true));
 
-async function saveQuestion(addNext) {
-  if (qm.busy || qm.compressing) return;
-  const quiz = state.currentQuiz; if (!quiz) return;
-  const alertEl = $('#qmAlert'); clearAlert(alertEl);
-  const mode = qm.mode;
-  const text = $('#qmText').value.trim();
-  const opts = LETTERS.map(L => $('#qmOpt' + L).value.trim());
-  const checked = $('input[name="qmCorrect"]:checked');
-  const correct = checked ? checked.value : null;
-  const hasImage = mode !== 1 && (!!qm.newBlob || (!!qm.existingUrl && !qm.removeExisting));
-
-  if (mode === 1 && !text) return showAlert(alertEl, 'error', 'Please type the question text.');
-  if (mode !== 1 && !hasImage) return showAlert(alertEl, 'error', 'Please add a question photo.');
-  if (mode !== 3 && opts.some(o => !o)) return showAlert(alertEl, 'error', 'Please fill in all four options (A, B, C and D).');
-  if (!correct) return showAlert(alertEl, 'error', 'Please select the correct option.');
-
-  const editing = !!qm.editingId;
-  const btn = addNext ? $('#qmSaveNextBtn') : $('#qmSaveBtn');
-  const otherBtn = addNext ? $('#qmSaveBtn') : $('#qmSaveNextBtn');
-  qm.busy = true; otherBtn.disabled = true;
-  let uploadedPath = null;
-  try {
-    let imageUrl = (mode !== 1 && qm.existingUrl && !qm.removeExisting) ? qm.existingUrl : null;
-    if (mode !== 1 && qm.newBlob) {
-      setBusy(btn, true, 'Uploading photo…');
-      const path = `${quiz.id}/${uid()}.jpg`;
-      const { error: upErr } = await sb.storage.from(BUCKET).upload(path, qm.newBlob, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
-      if (upErr) throw upErr;
-      uploadedPath = path;
-      imageUrl = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-    }
-    setBusy(btn, true, 'Saving…');
-    const payload = {
-      question_text: text || null,
-      image_url: imageUrl,
-      option_a: mode === 3 ? null : opts[0],
-      option_b: mode === 3 ? null : opts[1],
-      option_c: mode === 3 ? null : opts[2],
-      option_d: mode === 3 ? null : opts[3],
-      correct_option: correct
-    };
-    const res = editing
-      ? await sb.from('questions').update(payload).eq('id', qm.editingId).select().single()
-      : await sb.from('questions').insert({ ...payload, quiz_id: quiz.id }).select().single();
-    if (res.error) throw res.error;
-    uploadedPath = null;
-
-    if (qm.existingUrl && qm.existingUrl !== imageUrl) removeImageByUrl(qm.existingUrl);
-
-    const correctChanged = editing && qm.originalCorrect && qm.originalCorrect !== correct;
-    let recalcCount = 0;
-    if (correctChanged) {
-      const { count } = await sb.from('submissions').select('id', { count: 'exact', head: true }).eq('quiz_id', quiz.id);
-      recalcCount = count || 0;
-    }
-
-    qm.busy = false;
-    setBusy(btn, false); otherBtn.disabled = false;
-    await loadQuestions();
-    if (correctChanged && recalcCount > 0) toast(`Correct answer updated — scores recalculated for ${plural(recalcCount, 'submission')}.`, 'success', 5200);
-    else toast(editing ? 'Question updated' : 'Question added', 'success');
-    loadQuizzes();
-
-    if (addNext) {
-      const keepMode = qm.mode;
-      openQuestionModal(null);
-      setQMode(keepMode);
-    } else {
-      closeModal('questionModal');
-    }
-  } catch (err) {
-    if (uploadedPath) sb.storage.from(BUCKET).remove([uploadedPath]).catch(() => {});
-    showAlert(alertEl, 'error', esc(friendlyError(err)));
-    qm.busy = false;
-    setBusy(btn, false); otherBtn.disabled = false;
-  }
+/* DOCX / Paste Importer */
+let parsedQuestions = [];
+function openImportModal() {
+  parsedQuestions = []; $('#impRawText').value = '';
+  $('#impSourceStep').hidden = false; $('#impReviewStep').hidden = true;
+  $('#impParseBtn').hidden = false; $('#impSaveAllBtn').hidden = true;
+  clearAlert($('#impStep1Alert')); clearAlert($('#impStep2Alert'));
+  openModal('importModal');
 }
-
-async function deleteQuestion(q) {
-  const quiz = state.currentQuiz;
-  const ok = await confirmDialog({
-    title: 'Delete this question?',
-    message: quiz && quiz.sCount > 0
-      ? `This question will be removed and the ${plural(quiz.sCount, 'existing submission')} will be re-scored without it.`
-      : 'This question will be permanently removed from the test.',
-    okText: 'Delete question'
-  });
-  if (!ok) return;
-  const { error } = await sb.from('questions').delete().eq('id', q.id);
-  if (error) { toast(friendlyError(error), 'error'); return; }
-  removeImageByUrl(q.image_url);
-  if (quiz && quiz.sCount > 0) {
-    await sb.rpc('recalculate_quiz_scores', { p_quiz_id: quiz.id });
-  }
-  toast('Question deleted', 'success');
-  await loadQuestions();
-  loadQuizzes();
-}
-
-/* =====================================================================
-   STUDENTS
-   ===================================================================== */
-async function loadStudents() {
-  clearAlert($('#studentsAlert'));
-  if (!state.studentsLoaded) $('#studentsBody').innerHTML = `<tr><td colspan="5">${loadingHTML('Loading students…')}</td></tr>`;
-  try {
-    state.students = await fetchAll(() => sb.from('students').select('*').order('roll_number', { ascending: true }));
-    state.studentsLoaded = true;
-    renderStudents();
-    updateBulkPreview();
-    if (state.resultsQuizId) renderResults();
-  } catch (e) {
-    $('#studentsBody').innerHTML = '';
-    showAlert($('#studentsAlert'), 'error', esc(friendlyError(e)));
-  }
-}
-function renderStudents() {
-  const term = $('#stuSearch').value.trim().toLowerCase();
-  const termRoll = normRoll(term);
-  const st = $('#stuFilterStream').value;
-  const list = state.students
-    .filter(s => (!st || s.stream === st) && (!term || s.roll_number.includes(termRoll) || (s.student_name || '').toLowerCase().includes(term)))
-    .sort((a, b) => a.roll_number.localeCompare(b.roll_number, undefined, { numeric: true }));
-  const sci = state.students.filter(s => s.stream === 'Science').length;
-  $('#studentsCount').textContent = `${state.students.length} total · ${sci} Science · ${state.students.length - sci} Commerce`;
-  const body = $('#studentsBody');
-  if (!state.students.length) {
-    body.innerHTML = `<tr><td colspan="5"><div class="empty"><h3>No students yet</h3><p>Add roll numbers on the left so students can start tests.</p></div></td></tr>`;
-    return;
-  }
-  if (!list.length) { body.innerHTML = `<tr><td colspan="5"><div class="empty">No students match your search.</div></td></tr>`; return; }
-  body.innerHTML = list.map(s => `<tr>
-    <td class="mono"><strong>${esc(s.roll_number)}</strong></td>
-    <td>${s.student_name ? esc(s.student_name) : '<span class="subtle">—</span>'}</td>
-    <td><span class="badge">${esc(s.stream)}</span></td>
-    <td class="muted hide-sm">${fmtDate(s.created_at)}</td>
-    <td class="right" style="white-space:nowrap">
-      <button class="btn btn-sm" data-sact="edit" data-id="${s.id}">Edit</button>
-      <button class="btn btn-sm btn-danger" data-sact="delete" data-id="${s.id}">Delete</button>
-    </td>
-  </tr>`).join('');
-}
-$('#stuSearch').addEventListener('input', renderStudents);
-$('#stuFilterStream').addEventListener('change', renderStudents);
-bindSeg($('#stuStreamSeg'));
-bindSeg($('#bulkStreamSeg'));
-
-$('#studentForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const alertEl = $('#studentFormAlert'); clearAlert(alertEl);
-  const roll = normRoll($('#stuRoll').value);
-  const name = $('#stuName').value.trim().replace(/\s+/g, ' ');
-  const stream = segValue($('#stuStreamSeg'));
-  if (!roll) return showAlert(alertEl, 'error', 'Please enter a roll number.');
-  if (!ROLL_RE.test(roll)) return showAlert(alertEl, 'error', 'Roll numbers may contain only letters, digits, and - / _ . (max 30 characters).');
-  const existing = state.students.find(s => s.roll_number === roll);
-  if (existing) return showAlert(alertEl, 'error', `Roll number ${esc(roll)} is already registered (${esc(existing.stream)}).`);
-  const btn = $('#studentAddBtn');
-  setBusy(btn, true, 'Adding…');
-  const { error } = await sb.from('students').insert({ roll_number: roll, student_name: name || null, stream });
-  setBusy(btn, false);
-  if (error) return showAlert(alertEl, 'error', esc(error.code === '23505' ? `Roll number ${roll} is already registered.` : friendlyError(error)));
-  toast(`Added ${roll}`, 'success');
-  $('#stuRoll').value = ''; $('#stuName').value = '';
-  $('#stuRoll').focus();
-  loadStudents();
+$('#impPickDocx').addEventListener('click', () => $('#impDocxFile').click());
+$('#impDocxFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !window.mammoth) return;
+  const r = await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() });
+  $('#impRawText').value = (r.value || '').trim();
+  runParser();
 });
-
-function parseBulk(text) {
-  const entries = new Map();
-  const invalid = [];
-  text.split(/\r?\n/).forEach(line => {
-    const parts = line.split(/[,\t;|]+/).map(s => s.trim()).filter(Boolean);
-    if (!parts.length) return;
-    let pairs;
-    if (parts.every(p => /\d/.test(p) && !/\s/.test(p))) {
-      pairs = parts.map(p => ({ roll: normRoll(p), name: '' }));
-    } else {
-      let idx = parts.findIndex(p => /\d/.test(p));
-      if (idx < 0) idx = 0;
-      const name = parts.filter((_, i) => i !== idx).join(' ').replace(/\s+/g, ' ').trim();
-      pairs = [{ roll: normRoll(parts[idx]), name }];
-    }
-    pairs.forEach(p => {
-      if (!ROLL_RE.test(p.roll)) { invalid.push(p.roll || line.trim()); return; }
-      if (!entries.has(p.roll)) entries.set(p.roll, p);
-      else if (p.name && !entries.get(p.roll).name) entries.get(p.roll).name = p.name;
-    });
-  });
-  return { entries: Array.from(entries.values()), invalid };
-}
-function updateBulkPreview() {
-  const text = $('#bulkText').value;
-  const prev = $('#bulkPreview');
-  if (!text.trim()) { prev.hidden = true; return; }
-  const { entries, invalid } = parseBulk(text);
-  const existing = entries.filter(en => state.students.some(s => s.roll_number === en.roll)).length;
-  const parts = [`Detected <strong>${entries.length}</strong> roll number${entries.length === 1 ? '' : 's'}`];
-  if (existing) parts.push(`${existing} already registered (will be skipped)`);
-  if (invalid.length) parts.push(`<span style="color:var(--red)">${invalid.length} invalid</span>`);
-  prev.innerHTML = parts.join(' · ');
-  prev.hidden = false;
-}
-$('#bulkText').addEventListener('input', updateBulkPreview);
-$('#bulkForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const alertEl = $('#bulkAlert'); clearAlert(alertEl);
-  const stream = segValue($('#bulkStreamSeg'));
-  const { entries, invalid } = parseBulk($('#bulkText').value);
-  if (!entries.length) return showAlert(alertEl, 'error', 'Please paste at least one valid roll number.');
-  const fresh = entries.filter(en => !state.students.some(s => s.roll_number === en.roll));
-  if (!fresh.length) return showAlert(alertEl, 'info', 'All of these roll numbers are already registered.');
-  const btn = $('#bulkAddBtn');
-  setBusy(btn, true, `Adding ${fresh.length}…`);
-  let added = 0;
-  try {
-    for (let i = 0; i < fresh.length; i += 500) {
-      const rows = fresh.slice(i, i + 500).map(en => ({ roll_number: en.roll, student_name: en.name || null, stream }));
-      const { data, error } = await sb.from('students').upsert(rows, { onConflict: 'roll_number', ignoreDuplicates: true }).select('id');
-      if (error) throw error;
-      added += (data || []).length;
-    }
-    showAlert(alertEl, 'success', `Added ${added} student${added === 1 ? '' : 's'} to ${esc(stream)}.`);
-    $('#bulkText').value = '';
-    $('#bulkPreview').hidden = true;
-    loadStudents();
-  } catch (err) {
-    showAlert(alertEl, 'error', esc(friendlyError(err)));
-  } finally {
-    setBusy(btn, false);
+function parseMcqBlock(rawText) {
+  const lines = rawText.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+  const out = []; let cur = null;
+  const optRe = /^(?:[\(\[]?\s*([A-Da-d])\s*[\)\].:-])\s*(.+)$/;
+  const ansRe = /^(?:ans(?:wer)?|correct(?:\s*answer|\s*option)?)\s*[:=\-]\s*[\(\[]?\s*([A-Da-d])\s*[\)\]]?\.?$/i;
+  const qRe = /^(?:Q(?:uestion)?\s*\.?\s*)?\d+\s*[\).:-]\s*(.+)$/i;
+  const push = () => { if (cur && cur.question_text && (cur.A || cur.B || cur.C || cur.D)) out.push(cur); cur = null; };
+  for (const line of lines) {
+    const am = line.match(ansRe); if (am && cur) { cur.correct = am[1].toUpperCase(); continue; }
+    const om = line.match(optRe); if (om && cur) { cur[om[1].toUpperCase()] = om[2].trim(); continue; }
+    const qm = line.match(qRe); if (qm) { push(); cur = { question_text: qm[1].trim(), A: '', B: '', C: '', D: '', correct: '' }; continue; }
+    if (!cur) cur = { question_text: line, A: '', B: '', C: '', D: '', correct: '' };
+    else cur.question_text += '\n' + line;
   }
+  push(); return out;
+}
+function runParser() {
+  const list = parseMcqBlock($('#impRawText').value.trim());
+  if (!list.length) return showAlert($('#impStep1Alert'), 'error', 'No MCQs detected.');
+  parsedQuestions = list;
+  $('#impSourceStep').hidden = true; $('#impReviewStep').hidden = false;
+  $('#impParseBtn').hidden = true; $('#impSaveAllBtn').hidden = false;
+  renderImportPreview();
+}
+function renderImportPreview() {
+  $('#impCountLabel').textContent = `${parsedQuestions.length} questions detected`;
+  $('#impPreviewList').innerHTML = parsedQuestions.map((q, i) => `
+    <div class="imp-card ${!q.correct ? 'missing-ans' : ''}">
+      <div class="row" style="justify-content:space-between"><span class="q-num">Q${i+1}</span><button type="button" class="btn btn-sm btn-danger" data-rem="${i}">Remove</button></div>
+      <div style="font-weight:500">${esc(q.question_text)}</div>
+      <div class="imp-opts">${LETTERS.map(L => `<button type="button" class="imp-opt-btn ${q.correct === L ? 'selected' : ''}" data-ans="${i}:${L}"><span class="tag-l">${L}</span><span>${esc(q[L])}</span></button>`).join('')}</div>
+    </div>`).join('');
+}
+$('#impPreviewList').addEventListener('click', e => {
+  const a = e.target.closest('[data-ans]'); if (a) { const [i, L] = a.dataset.ans.split(':'); parsedQuestions[+i].correct = L; renderImportPreview(); }
+  const r = e.target.closest('[data-rem]'); if (r) { parsedQuestions.splice(+r.dataset.rem, 1); renderImportPreview(); }
 });
-
-let editingStudentId = null;
-$('#studentsBody').addEventListener('click', async e => {
-  const b = e.target.closest('[data-sact]'); if (!b) return;
-  const s = state.students.find(x => x.id === b.dataset.id); if (!s) return;
-  if (b.dataset.sact === 'edit') {
-    editingStudentId = s.id;
-    $('#smRoll').value = s.roll_number;
-    $('#smName').value = s.student_name || '';
-    $('#smStream').value = s.stream;
-    clearAlert($('#smAlert'));
-    openModal('studentModal');
-  } else {
-    const ok = await confirmDialog({
-      title: `Remove ${s.roll_number}?`,
-      message: 'This roll number will no longer be able to start tests.',
-      okText: 'Remove student'
-    });
-    if (!ok) return;
-    const { error } = await sb.from('students').delete().eq('id', s.id);
-    if (error) { toast(friendlyError(error), 'error'); return; }
-    toast(`Removed ${s.roll_number}`, 'success');
-    loadStudents();
-  }
-});
-$('#studentEditForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const alertEl = $('#smAlert'); clearAlert(alertEl);
-  const roll = normRoll($('#smRoll').value);
-  const name = $('#smName').value.trim().replace(/\s+/g, ' ');
-  const stream = $('#smStream').value;
-  if (!roll) return showAlert(alertEl, 'error', 'Roll number cannot be empty.');
-  const btn = $('#smSaveBtn');
-  setBusy(btn, true, 'Saving…');
-  const { error } = await sb.from('students').update({ roll_number: roll, student_name: name || null, stream }).eq('id', editingStudentId);
-  setBusy(btn, false);
-  if (error) return showAlert(alertEl, 'error', esc(friendlyError(error)));
-  closeModal('studentModal');
-  toast('Student updated', 'success');
-  loadStudents();
+$('#impParseBtn').addEventListener('click', runParser);
+$('#impBackToSource').addEventListener('click', () => { $('#impSourceStep').hidden = false; $('#impReviewStep').hidden = true; $('#impParseBtn').hidden = false; $('#impSaveAllBtn').hidden = true; });
+$('#impSaveAllBtn').addEventListener('click', async () => {
+  if (parsedQuestions.some(q => !q.correct)) return showAlert($('#impStep2Alert'), 'error', 'Select the correct answer for every question.');
+  const rows = parsedQuestions.map(q => ({ quiz_id: state.currentQuiz.id, question_text: q.question_text, option_a: q.A, option_b: q.B, option_c: q.C, option_d: q.D, correct_option: q.correct }));
+  const { error } = await sb.from('questions').insert(rows);
+  if (error) return showAlert($('#impStep2Alert'), 'error', esc(friendlyError(error)));
+  closeModal('importModal'); toast(`Added ${rows.length} questions`, 'success'); loadQuestions(); loadQuizzes();
 });
 
 /* =====================================================================
@@ -2034,174 +1719,66 @@ $('#studentEditForm').addEventListener('submit', async e => {
    ===================================================================== */
 function populateResultsQuizSelect() {
   const sel = $('#resQuiz');
-  const cur = state.resultsQuizId;
-  const groups = ['Science', 'Commerce'].map(stream => {
-    const qs = state.quizzes.filter(q => q.stream === stream);
-    if (!qs.length) return '';
-    return `<optgroup label="${stream}">` + qs.map(q =>
-      `<option value="${q.id}">${esc(q.subject)} — ${esc(q.title)} (${q.sCount})</option>`).join('') + '</optgroup>';
-  }).join('');
-  sel.innerHTML = `<option value="">Select a test…</option>` + groups;
-  sel.value = state.quizzes.some(q => q.id === cur) ? cur : '';
-  if (!sel.value && cur) { state.resultsQuizId = ''; state.results = []; }
-  renderResults();
+  sel.innerHTML = `<option value="">Select a test…</option>` + state.quizzes.map(q => `<option value="${q.id}">${esc(q.class_name)} ${esc(q.stream)} — ${esc(q.subject)}: ${esc(q.title)} (${q.sCount})</option>`).join('');
+  sel.value = state.resultsQuizId;
 }
-function openResults(quizId) {
-  state.resultsQuizId = quizId;
-  state.results = [];
-  showTab('results');
-  $('#resQuiz').value = quizId;
-  loadResults();
-}
-$('#resQuiz').addEventListener('change', e => { state.resultsQuizId = e.target.value; state.results = []; loadResults(); });
-$('#resSearch').addEventListener('input', () => renderResults());
-$('#resSort').addEventListener('change', () => renderResults());
+$('#resQuiz').addEventListener('change', e => { state.resultsQuizId = e.target.value; loadResults(); });
+$('#resSearch').addEventListener('input', renderResults);
+$('#resSort').addEventListener('change', renderResults);
 $('#resRefresh').addEventListener('click', () => { loadQuizzes(); loadResults(); });
 
 async function loadResults() {
-  const id = state.resultsQuizId;
-  clearAlert($('#resAlert'));
-  if (!id) { state.results = []; renderResults(); return; }
-  $('#resBody').innerHTML = `<tr><td colspan="7">${loadingHTML('Loading submissions…')}</td></tr>`;
-  try {
-    const rows = await fetchAll(() => sb.from('submissions')
-      .select('id, roll_number, student_name, score, total_questions, submitted_at')
-      .eq('quiz_id', id).order('submitted_at', { ascending: false }));
-    if (state.resultsQuizId !== id) return;
-    state.results = rows;
-    renderResults();
-  } catch (e) {
-    $('#resBody').innerHTML = '';
-    showAlert($('#resAlert'), 'error', esc(friendlyError(e)));
-  }
-}
-function sortedResults(list, mode) {
-  const arr = list.slice();
-  if (mode === 'score') arr.sort((a, b) => pct(b.score, b.total_questions) - pct(a.score, a.total_questions) || a.roll_number.localeCompare(b.roll_number, undefined, { numeric: true }));
-  else if (mode === 'latest') arr.sort((a, b) => new Date(b.submitted_at) - new Date(a.submitted_at));
-  else arr.sort((a, b) => a.roll_number.localeCompare(b.roll_number, undefined, { numeric: true }));
-  return arr;
-}
-function notAttempted(quiz) {
-  if (!quiz || !state.studentsLoaded) return [];
-  const done = new Set(state.results.map(r => r.roll_number));
-  return state.students.filter(s => s.stream === quiz.stream && !done.has(s.roll_number))
-    .sort((a, b) => a.roll_number.localeCompare(b.roll_number, undefined, { numeric: true }));
-}
-function resultsSummary(quiz) {
-  const r = state.results;
-  const pcts = r.map(x => pct(x.score, x.total_questions));
-  return {
-    count: r.length,
-    avg: r.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / r.length * 10) / 10 : 0,
-    best: r.length ? r.reduce((a, b) => pct(b.score, b.total_questions) > pct(a.score, a.total_questions) ? b : a) : null,
-    worst: r.length ? r.reduce((a, b) => pct(b.score, b.total_questions) < pct(a.score, a.total_questions) ? b : a) : null,
-    pending: notAttempted(quiz).length
-  };
+  if (!state.resultsQuizId) { state.results = []; renderResults(); return; }
+  const { data, error } = await sb.from('submissions').select('id, roll_number, student_name, score, total_questions, submitted_at').eq('quiz_id', state.resultsQuizId);
+  if (error) return showAlert($('#resAlert'), 'error', esc(friendlyError(error)));
+  state.results = data || [];
+  renderResults();
 }
 function renderResults() {
   const quiz = state.quizzes.find(q => q.id === state.resultsQuizId);
-  const body = $('#resBody');
   $('#resExport').disabled = !quiz;
   $('#resRecalc').disabled = !quiz || !state.results.length;
-  if (!quiz) {
-    $('#resMeta').textContent = 'Choose a test to see who has submitted.';
-    $('#resStats').hidden = true;
-    body.innerHTML = `<tr><td colspan="7"><div class="empty"><h3>No test selected</h3><p>Pick a test above to view its submissions.</p></div></td></tr>`;
-    return;
-  }
-  const s = quizStatus(quiz);
-  $('#resMeta').innerHTML = `${esc(quiz.title)} · ${esc(quiz.stream)} · ${esc(quiz.subject)} · ${plural(quiz.qCount, 'question')} · <span class="badge badge-dot ${s.cls}">${s.label}</span>`;
-  const sum = resultsSummary(quiz);
+  if (!quiz) { $('#resStats').hidden = true; $('#resBody').innerHTML = `<tr><td colspan="7" class="empty">Select a test above.</td></tr>`; return; }
+  const pcts = state.results.map(r => pct(r.score, r.total_questions));
+  const avg = state.results.length ? (pcts.reduce((a, b) => a + b, 0) / state.results.length).toFixed(1) + '%' : '—';
   $('#resStats').hidden = false;
-  $('#resStats').innerHTML = [
-    ['Submissions', sum.count],
-    ['Average', sum.count ? sum.avg + '%' : '—'],
-    ['Highest', sum.best ? `${sum.best.score}/${sum.best.total_questions}` : '—'],
-    ['Lowest', sum.worst ? `${sum.worst.score}/${sum.worst.total_questions}` : '—'],
-    ['Not attempted', state.studentsLoaded ? sum.pending : '—']
-  ].map(([l, v]) => `<div class="card stat"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`).join('');
-
+  $('#resStats').innerHTML = [['Submissions', state.results.length], ['Average', avg], ['Questions', quiz.qCount], ['Class', quiz.class_name], ['Stream', quiz.stream]]
+    .map(([l, v]) => `<div class="card stat"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`).join('');
   const term = $('#resSearch').value.trim().toLowerCase();
-  const termRoll = normRoll(term);
-  const list = sortedResults(state.results, $('#resSort').value)
-    .filter(r => !term || r.roll_number.includes(termRoll) || (r.student_name || '').toLowerCase().includes(term));
-  if (!state.results.length) { body.innerHTML = `<tr><td colspan="7"><div class="empty"><h3>No submissions yet</h3><p>Results appear here as soon as students submit.</p></div></td></tr>`; return; }
-  if (!list.length) { body.innerHTML = `<tr><td colspan="7"><div class="empty">No submissions match your search.</div></td></tr>`; return; }
-  body.innerHTML = list.map((r, i) => {
-    const p = pct(r.score, r.total_questions);
-    return `<tr>
+  const mode = $('#resSort').value;
+  let list = state.results.filter(r => !term || r.roll_number.toLowerCase().includes(term) || (r.student_name || '').toLowerCase().includes(term));
+  if (mode === 'score') list.sort((a, b) => pct(b.score, b.total_questions) - pct(a.score, a.total_questions));
+  else if (mode === 'latest') list.sort((a, b) => new Date(b.submitted_at) - new Date(a.submitted_at));
+  else list.sort((a, b) => a.roll_number.localeCompare(b.roll_number, undefined, { numeric: true }));
+  $('#resBody').innerHTML = list.length ? list.map((r, i) => `
+    <tr>
       <td class="muted">${i + 1}</td>
       <td class="mono"><strong>${esc(r.roll_number)}</strong></td>
       <td>${esc(r.student_name)}</td>
-      <td><strong>${r.score}</strong><span class="muted"> / ${r.total_questions}</span></td>
-      <td class="hide-sm">${p}%<span class="pct-bar"><i style="width:${Math.min(100, p)}%"></i></span></td>
-      <td class="muted" style="white-space:nowrap">${fmtDateTime(r.submitted_at)}</td>
-      <td class="right"><button class="btn btn-sm btn-danger" data-ract="retake" data-id="${r.id}">Allow retake</button></td>
-    </tr>`;
-  }).join('');
+      <td><strong>${r.score}</strong> / ${r.total_questions}</td>
+      <td class="hide-sm">${pct(r.score, r.total_questions)}%</td>
+      <td class="muted">${fmtDateTime(r.submitted_at)}</td>
+      <td class="right"><button class="btn btn-sm btn-danger" data-retake="${r.id}">Allow retake</button></td>
+    </tr>`).join('') : `<tr><td colspan="7" class="empty">No submissions yet.</td></tr>`;
 }
 $('#resBody').addEventListener('click', async e => {
-  const b = e.target.closest('[data-ract]'); if (!b) return;
-  const r = state.results.find(x => x.id === b.dataset.id); if (!r) return;
-  const ok = await confirmDialog({
-    title: `Allow ${r.roll_number} to retake?`,
-    message: `Their submission (${r.score}/${r.total_questions}) will be deleted and they can attempt again.`,
-    okText: 'Delete & allow retake'
-  });
-  if (!ok) return;
-  const { error } = await sb.from('submissions').delete().eq('id', r.id);
-  if (error) { toast(friendlyError(error), 'error'); return; }
-  toast(`${r.roll_number} can now retake the test`, 'success');
-  loadResults(); loadQuizzes();
+  const b = e.target.closest('[data-retake]'); if (!b) return;
+  if (!(await confirmDialog({ title: 'Allow retake?', message: 'Delete this submission so the student can attempt again?', okText: 'Allow retake' }))) return;
+  await sb.from('submissions').delete().eq('id', b.dataset.retake);
+  toast('Retake allowed', 'success'); loadResults(); loadQuizzes();
 });
 $('#resRecalc').addEventListener('click', async () => {
-  const id = state.resultsQuizId; if (!id) return;
-  const btn = $('#resRecalc');
-  setBusy(btn, true, 'Recalculating…');
-  const { data, error } = await sb.rpc('recalculate_quiz_scores', { p_quiz_id: id });
-  setBusy(btn, false);
-  if (error) { toast(friendlyError(error), 'error'); return; }
-  toast(`Re-scored ${plural(data || 0, 'submission')}`, 'success');
-  loadResults();
+  await sb.rpc('recalculate_quiz_scores', { p_quiz_id: state.resultsQuizId });
+  toast('Scores recalculated', 'success'); loadResults();
 });
-
-function csvCell(v) {
-  let s = String(v ?? '');
-  if (/^[=+@\t\r]/.test(s) || /^-[^\d]/.test(s)) s = "'" + s;
-  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
-function slug(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'Test'; }
 $('#resExport').addEventListener('click', () => {
-  const quiz = state.quizzes.find(q => q.id === state.resultsQuizId);
-  if (!quiz) return;
-  const sum = resultsSummary(quiz);
-  const now = new Date();
-  const rows = [
-    [SCHOOL_NAME],
-    ['VPS Test — Class 12 Assessment Report'],
-    ['Test', quiz.title],
-    ['Stream', quiz.stream],
-    ['Subject', quiz.subject],
-    ['Total Questions', quiz.qCount],
-    ['Submissions', sum.count],
-    ['Average Percentage', sum.count ? sum.avg + '%' : '-'],
-    ['Generated On', now.toLocaleString('en-IN')],
-    [],
-    ['S.No', 'Roll Number', 'Student Name', 'Score', 'Total', 'Percentage', 'Submitted At']
-  ];
-  sortedResults(state.results, 'roll').forEach((r, i) => rows.push([
-    i + 1, r.roll_number, r.student_name, r.score, r.total_questions, pct(r.score, r.total_questions) + '%', fmtDateTime(r.submitted_at)
-  ]));
-  const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `Vatsalya_Public_School_Class12_${slug(quiz.subject)}_${slug(quiz.title)}_Results.csv`;
-  document.body.appendChild(a);
+  const quiz = state.quizzes.find(q => q.id === state.resultsQuizId); if (!quiz) return;
+  const rows = [['Roll Number', 'Student Name', 'Score', 'Total', 'Percentage', 'Submitted At']];
+  state.results.forEach(r => rows.push([r.roll_number, r.student_name, r.score, r.total_questions, pct(r.score, r.total_questions) + '%', fmtDateTime(r.submitted_at)]));
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `${SCHOOL_NAME.replace(/\s+/g, '_')}_${quiz.subject}_${quiz.title.replace(/\s+/g, '_')}_Results.csv`;
   a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  toast('CSV downloaded', 'success');
 });
 
 init();
