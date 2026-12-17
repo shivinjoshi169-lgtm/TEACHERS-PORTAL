@@ -16,6 +16,7 @@
     --green:#15803D; --green-bg:#F0FDF4; --green-border:#BBF7D0;
     --red:#B91C1C; --red-bg:#FEF2F2; --red-border:#FECACA;
     --amber:#B45309; --amber-bg:#FFFBEB; --amber-border:#FDE68A;
+    --purple:#6D28D9; --purple-bg:#F5F3FF; --purple-border:#DDD6FE;
     --radius:10px; --radius-sm:7px;
     --shadow:0 1px 2px rgba(15,23,42,.04);
     --shadow-lg:0 20px 40px -16px rgba(15,23,42,.28);
@@ -102,6 +103,7 @@
   .badge-red{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
   .badge-amber{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber)}
   .badge-blue{background:var(--blue-bg);border-color:#BFDBFE;color:#1D4ED8}
+  .badge-purple{background:var(--purple-bg);border-color:var(--purple-border);color:var(--purple)}
   .badge-gray{background:var(--hover);color:var(--muted)}
   .badge-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 
@@ -144,7 +146,6 @@
   .ri-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   .empty{padding:40px 20px;text-align:center;color:var(--muted)}
   .empty h3{color:var(--text);font-size:15px;margin-bottom:4px}
-  .loading{padding:36px;display:flex;justify-content:center;align-items:center;gap:10px;color:var(--muted)}
 
   .table-wrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -157,8 +158,6 @@
   .stat{padding:14px 16px}
   .stat-label{font-size:12px;color:var(--muted)}
   .stat-value{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
-  .pct-bar{display:inline-block;width:54px;height:5px;border-radius:9px;background:var(--hover);vertical-align:middle;margin-left:8px;overflow:hidden}
-  .pct-bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
 
   /* Builder */
   .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;background:none;border:0;padding:0;cursor:pointer;font-family:var(--font);margin-bottom:12px}
@@ -180,7 +179,6 @@
   .opt-tag{font-size:11px;font-weight:600;color:var(--green);flex:none}
 
   .dropzone{border:1.5px dashed var(--border-strong);border-radius:var(--radius);padding:22px 16px;text-align:center;background:#FBFCFD;transition:border-color .15s,background .15s}
-  .dropzone.drag{border-color:var(--blue);background:var(--blue-bg)}
   .dropzone p{color:var(--muted);font-size:12.5px;margin-top:8px}
   .preview{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff}
   .preview img{display:block;width:100%;max-height:320px;object-fit:contain;background:#F8FAFC;cursor:zoom-in}
@@ -308,7 +306,7 @@
         <div class="page-head">
           <div>
             <h2 class="page-title">Tests</h2>
-            <p class="page-desc">Create tests for any class &amp; subject, add questions, and control availability.</p>
+            <p class="page-desc">Create tests for any class, common/optional subject, add questions, and control availability.</p>
           </div>
           <div class="row">
             <button id="globalAiPromptBtn" class="btn btn-blue">AI Paper Prompt</button>
@@ -347,7 +345,7 @@
       <div class="page-head">
         <div>
           <h2 class="page-title">Students</h2>
-          <p class="page-desc">Manage roll numbers, scholar numbers, classes, and student passwords.</p>
+          <p class="page-desc">Manage roll numbers, scholar numbers, classes, optional subjects, and student passwords.</p>
         </div>
         <div class="row">
           <button id="openCsvPromptBtn" class="btn btn-blue">AI CSV Format Prompt</button>
@@ -359,6 +357,7 @@
       <div class="toolbar">
         <select id="stuFilterClass" class="select" aria-label="Filter by class"></select>
         <select id="stuFilterStream" class="select" aria-label="Filter by stream"></select>
+        <select id="stuFilterOptional" class="select" aria-label="Filter by optional subject"></select>
         <select id="stuFilterReg" class="select" aria-label="Filter by registration status">
           <option value="">All statuses</option>
           <option value="yes">Registered</option>
@@ -381,6 +380,7 @@
                 <th>Student Name</th>
                 <th>Class / Sec</th>
                 <th>Stream</th>
+                <th>Optional Subject</th>
                 <th>Account</th>
                 <th class="right">Actions</th>
               </tr>
@@ -396,7 +396,7 @@
       <div class="page-head">
         <div>
           <h2 class="page-title">Classes &amp; Subjects</h2>
-          <p class="page-desc">Add new classes, sections, streams (e.g. 10th, 11th, 12th) and manage their subjects dynamically.</p>
+          <p class="page-desc">Add classes, sections, and manage General, Common, Core, or Optional subjects dynamically.</p>
         </div>
       </div>
       <div id="classesAlert" class="alert" hidden style="margin-bottom:14px"></div>
@@ -419,8 +419,8 @@
                 <input id="clsSec" class="input" placeholder="e.g. A, B, C" maxlength="5" required>
               </div>
               <div class="field">
-                <label for="clsStream">Stream / Label</label>
-                <input id="clsStream" class="input" placeholder="e.g. Science, General, Arts" required>
+                <label for="clsStream">Stream / Label <span class="muted">(optional &lt;11th)</span></label>
+                <input id="clsStream" class="input" placeholder="e.g. Science, Arts (blank = General)">
               </div>
               <div class="field">
                 <label for="clsPrefix">Roll Prefix <span class="muted">(optional)</span></label>
@@ -444,25 +444,26 @@
             <span id="subjectsCount" class="badge badge-gray">0</span>
           </div>
           <form id="addSubjectForm" class="card-pad" style="border-bottom:1px solid var(--border)" novalidate>
-            <div class="grid-3" style="margin-bottom:10px">
+            <div class="grid-3" style="margin-bottom:8px">
               <div class="field">
                 <label for="subClass">Class</label>
                 <select id="subClass" class="select"></select>
               </div>
               <div class="field">
-                <label for="subStream">Stream</label>
+                <label for="subStream">Type / Stream</label>
                 <select id="subStream" class="select"></select>
               </div>
               <div class="field">
                 <label for="subName">Subject Name</label>
-                <input id="subName" class="input" placeholder="e.g. Biology, Hindi" required>
+                <input id="subName" class="input" placeholder="e.g. Computer Science" required>
               </div>
             </div>
+            <p class="hint" style="margin-bottom:10px">Tip: Choose <strong>Optional</strong> to add an optional subject — it will automatically appear in the Student Portal dropdown. Choose <strong>Common</strong> for subjects shared across all streams (e.g. English).</p>
             <button id="addSubjectBtn" class="btn btn-primary btn-sm" type="submit">+ Add Subject</button>
           </form>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Class</th><th>Stream</th><th>Subject</th><th class="right">Action</th></tr></thead>
+              <thead><tr><th>Class</th><th>Type / Stream</th><th>Subject</th><th class="right">Action</th></tr></thead>
               <tbody id="subjectsBody"></tbody>
             </table>
           </div>
@@ -475,7 +476,7 @@
       <div class="page-head">
         <div>
           <h2 class="page-title">Results</h2>
-          <p id="resMeta" class="page-desc">Choose a test to see who has submitted.</p>
+          <p id="resMeta" class="page-desc">Choose a test to see who has submitted (works across all streams for Optional &amp; Common tests).</p>
         </div>
         <div class="row">
           <button id="resRecalc" class="btn btn-sm" disabled>Recalculate scores</button>
@@ -518,8 +519,11 @@
     <div class="modal-body">
       <div class="grid-3">
         <div class="field"><label for="tmClass">Class</label><select id="tmClass" class="select"></select></div>
-        <div class="field"><label for="tmStream">Stream</label><select id="tmStream" class="select"></select></div>
+        <div class="field" id="tmStreamWrap"><label for="tmStream">Type / Stream</label><select id="tmStream" class="select"></select></div>
         <div class="field"><label for="tmSubject">Subject</label><select id="tmSubject" class="select"></select></div>
+      </div>
+      <div id="tmOptionalHint" class="alert alert-info" hidden style="font-size:12.5px">
+        Optional subject test: only students who have selected this exact optional subject will see it.
       </div>
       <div class="field">
         <label for="tmTitle">Test title</label>
@@ -578,7 +582,11 @@
       <div class="grid-3">
         <div class="field"><label for="smClass">Class</label><select id="smClass" class="select"></select></div>
         <div class="field"><label for="smSection">Section</label><select id="smSection" class="select"></select></div>
-        <div class="field"><label for="smStream">Stream</label><input id="smStream" class="input" readonly style="background:var(--hover)"></div>
+        <div class="field" id="smStreamWrap"><label for="smStream">Stream</label><input id="smStream" class="input" readonly style="background:var(--hover)"></div>
+      </div>
+      <div class="field">
+        <label for="smOptional">Optional Subject <span class="muted">(optional)</span></label>
+        <select id="smOptional" class="select"></select>
       </div>
       <div id="smAlert" class="alert" hidden></div>
     </div>
@@ -632,8 +640,8 @@
 
       <div class="alert alert-info" style="font-size:12.5px">
         <div>
-          <strong>Required CSV headers:</strong> <code class="mono">roll_number,scholar_no,student_name,class_name,section,stream</code><br>
-          Example row: <code class="mono">10101,2310,Aasha Chouhan,10th,A,General</code>
+          <strong>Required headers:</strong> <code class="mono">roll_number,scholar_no,student_name,class_name,section,stream</code><br>
+          <strong>Optional column:</strong> <code class="mono">optional_subject</code> (e.g. Computer Science, Physical Education, Legal Studies, Economics)
         </div>
       </div>
 
@@ -651,7 +659,7 @@
         </div>
         <div class="table-wrap" style="max-height:240px;border:1px solid var(--border);border-radius:7px">
           <table>
-            <thead><tr><th>Roll No</th><th>Scholar No</th><th>Name</th><th>Class</th><th>Sec</th><th>Stream</th></tr></thead>
+            <thead><tr><th>Roll No</th><th>Scholar No</th><th>Name</th><th>Class</th><th>Sec</th><th>Stream</th><th>Optional</th></tr></thead>
             <tbody id="csvPreviewBody"></tbody>
           </table>
         </div>
@@ -837,7 +845,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const SCHOOL_NAME = 'Vatsalya Public School';
 const BUCKET = 'question-images';
 const LETTERS = ['A', 'B', 'C', 'D'];
-const MODE_LABELS = { 1: 'Typed', 2: 'Photo + options', 3: 'Full photo' };
+const DEFAULT_OPTIONALS = ['Computer Science', 'Physical Education', 'Legal Studies', 'Economics'];
 
 const MASTER_AI_PROMPT = `You are an expert CBSE Senior Faculty & Board Exam Paper Setter for Vatsalya Public School. Help me create syllabus-aligned Multiple Choice Questions (MCQs) ready for our online portal.
 
@@ -869,18 +877,19 @@ Ans: B
 Start now with STEP 1.`;
 
 const CSV_AI_PROMPT = `You are a data formatting assistant for Vatsalya Public School's Student Portal.
-I am giving you a raw Excel/CSV list of students. Please convert it into a clean, downloadable CSV file with these EXACT 6 column headers (lowercase, exact spelling, no extra spaces):
+I am giving you a raw Excel/CSV list of students. Please convert it into a clean, downloadable CSV file with these column headers (lowercase, exact spelling, no extra spaces):
 
-roll_number,scholar_no,student_name,class_name,section,stream
+roll_number,scholar_no,student_name,class_name,section,stream,optional_subject
 
 Rules to follow:
-1. roll_number: Unique username with NO spaces. Format: [Class digits][Section number: A=1, B=2, C=3][2-digit serial] (e.g., 10th A starts 10101, 10th B starts 10201, 12th A starts 12101, 12th B starts 12201, 12th C starts 12301).
+1. roll_number: Unique username with NO spaces. Format: [Class digits][Section number: A=1, B=2, C=3][2-digit serial] (e.g., 10th A starts 10101, 10th B starts 10201, 12th A starts 12101).
 2. scholar_no: Unique student Scholar Number (text/digits only, no spaces).
-3. student_name: Full Name (First Name + Last Name combined cleanly in Title Case).
+3. student_name: Full Name in Title Case.
 4. class_name: e.g., 10th, 11th, 12th.
 5. section: Single uppercase letter (A, B, C...).
-6. stream: Stream name matching the school (e.g., Science, Commerce, Arts, General).
-7. Output ONLY the clean CSV file (and show a preview in a code block). Remove blank rows and duplicate scholar numbers.
+6. stream: Stream name (e.g., Science, Commerce, Arts). Use General for 10th and below.
+7. optional_subject: Optional subject name (e.g., Computer Science, Physical Education, Legal Studies, Economics). Leave blank if none.
+8. Output ONLY the clean CSV file (and show a preview in a code block). Remove blank rows and duplicate scholar numbers.
 
 Here is my data (or attached file):`;
 
@@ -906,6 +915,21 @@ function normRoll(v) { return String(v ?? '').replace(/\s+/g, '').toUpperCase();
 function fmtDateTime(iso) { return iso ? new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—'; }
 function pct(s, t) { return t ? Math.round((s / t) * 1000) / 10 : 0; }
 function plural(n, w) { return `${n} ${w}${n === 1 ? '' : 's'}`; }
+function isBelow11th(className) {
+  const str = String(className || '').trim().toLowerCase();
+  if (!str) return false;
+  const m = str.match(/\d+/);
+  if (m) return parseInt(m[0], 10) < 11;
+  return ['nursery', 'lkg', 'ukg', 'kg', 'prep', 'playgroup'].some(k => str.includes(k));
+}
+function streamBadgeHtml(stream, className) {
+  const st = String(stream || '').trim();
+  if (!st) return '';
+  if (st.toLowerCase() === 'optional') return `<span class="badge badge-purple">Optional</span>`;
+  if (st.toLowerCase() === 'common') return `<span class="badge badge-blue">Common</span>`;
+  if (isBelow11th(className) && st.toLowerCase() === 'general') return '';
+  return `<span class="badge">${esc(st)}</span>`;
+}
 function toLocalInput(d) {
   const p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
@@ -914,7 +938,7 @@ function uid() { return (crypto.randomUUID ? crypto.randomUUID() : Date.now() + 
 function friendlyError(err) {
   if (!err) return 'Something went wrong.';
   const m = err.message || String(err);
-  if (err.code === '23505') return 'Duplicate record: Roll Number or Scholar Number already exists.';
+  if (err.code === '23505') return 'Duplicate record: already exists.';
   if (/row-level security|permission denied/i.test(m)) return 'Permission denied. Make sure you are signed in as admin/teacher.';
   return m;
 }
@@ -1033,15 +1057,50 @@ $('#csvOpenPromptBtn').addEventListener('click', () => { closeModal('csvModal');
 $('#copyCsvPromptBtn').addEventListener('click', () => copyText(CSV_AI_PROMPT, $('#copyCsvPromptBtn'), 'Copy AI Prompt'));
 
 /* =====================================================================
-   CLASSES & SUBJECTS (DYNAMIC)
+   CLASSES & SUBJECTS (DYNAMIC + OPTIONAL SUPPORT)
    ===================================================================== */
-function uniqueClasses() { return [...new Set(state.classes.map(c => c.class_name))]; }
-function streamsForClass(cls) {
-  const list = state.classes.filter(c => !cls || c.class_name === cls).map(c => c.stream);
-  return [...new Set(list)];
+function uniqueClasses() {
+  const fromCls = state.classes.map(c => c.class_name);
+  const fromSub = state.subjects.map(s => s.class_name);
+  return [...new Set([...fromCls, ...fromSub].filter(Boolean))];
+}
+function streamsForClass(cls, includeSpecial = true) {
+  const junior = isBelow11th(cls);
+  const list = state.classes.filter(c => !cls || c.class_name === cls).map(c => c.stream).filter(Boolean);
+  const subList = state.subjects.filter(s => !cls || s.class_name === cls).map(s => s.stream).filter(Boolean);
+  const merged = [...list, ...subList];
+  if (includeSpecial) {
+    if (junior) {
+      merged.push('General', 'Optional');
+    } else {
+      merged.push('Common', 'Optional');
+    }
+  }
+  return [...new Set(merged)];
+}
+function allOptionalSubjects() {
+  const found = state.subjects
+    .filter(s => String(s.stream || '').trim().toLowerCase() === 'optional')
+    .map(s => String(s.name || '').trim())
+    .filter(Boolean);
+  return found.length ? [...new Set(found)].sort() : [...DEFAULT_OPTIONALS];
+}
+function optionalSubjectsForClass(cls) {
+  if (!cls) return allOptionalSubjects();
+  const specific = state.subjects
+    .filter(s => s.class_name === cls && String(s.stream || '').trim().toLowerCase() === 'optional')
+    .map(s => String(s.name || '').trim())
+    .filter(Boolean);
+  return specific.length ? [...new Set(specific)].sort() : allOptionalSubjects();
 }
 function subjectsFor(cls, stream) {
-  return state.subjects.filter(s => (!cls || s.class_name === cls) && (!stream || s.stream === stream)).map(s => s.name);
+  const st = String(stream || '').trim().toLowerCase();
+  const filtered = state.subjects.filter(s =>
+    (!cls || s.class_name === cls) &&
+    (!st || String(s.stream || '').trim().toLowerCase() === st)
+  ).map(s => s.name);
+  if (!filtered.length && st === 'optional') return optionalSubjectsForClass(cls);
+  return [...new Set(filtered)];
 }
 function fillSelect(sel, items, placeholder) {
   const prev = sel.value;
@@ -1066,16 +1125,18 @@ async function loadClassesAndSubjects() {
 
 function syncAllDropdowns() {
   const clsList = uniqueClasses();
+  const optList = allOptionalSubjects();
   // Tests filters
   fillSelect($('#testFilterClass'), clsList, 'All classes');
-  fillSelect($('#testFilterStream'), streamsForClass($('#testFilterClass').value), 'All streams');
+  fillSelect($('#testFilterStream'), streamsForClass($('#testFilterClass').value, true), 'All types / streams');
   fillSelect($('#testFilterSubject'), subjectsFor($('#testFilterClass').value, $('#testFilterStream').value), 'All subjects');
   // Students filters
   fillSelect($('#stuFilterClass'), clsList, 'All classes');
-  fillSelect($('#stuFilterStream'), streamsForClass($('#stuFilterClass').value), 'All streams');
+  fillSelect($('#stuFilterStream'), streamsForClass($('#stuFilterClass').value, false), 'All streams');
+  fillSelect($('#stuFilterOptional'), optList, 'All optional subjects');
   // Subject add form
   fillSelect($('#subClass'), clsList, '');
-  fillSelect($('#subStream'), streamsForClass($('#subClass').value), '');
+  fillSelect($('#subStream'), streamsForClass($('#subClass').value, true), '');
 }
 
 function renderClassesAndSubjects() {
@@ -1084,7 +1145,7 @@ function renderClassesAndSubjects() {
     <tr>
       <td><strong>${esc(c.class_name)}</strong></td>
       <td><span class="badge">${esc(c.section)}</span></td>
-      <td>${esc(c.stream)}</td>
+      <td>${streamBadgeHtml(c.stream, c.class_name) || '<span class="muted">—</span>'}</td>
       <td class="mono muted">${esc(c.roll_prefix || '—')}</td>
       <td class="right"><button class="btn btn-sm btn-danger" data-delcls="${c.id}">Delete</button></td>
     </tr>`).join('') : `<tr><td colspan="5" class="empty">No classes yet.</td></tr>`;
@@ -1093,21 +1154,26 @@ function renderClassesAndSubjects() {
   $('#subjectsBody').innerHTML = state.subjects.length ? state.subjects.map(s => `
     <tr>
       <td>${esc(s.class_name)}</td>
-      <td><span class="badge badge-blue">${esc(s.stream)}</span></td>
+      <td>${streamBadgeHtml(s.stream, '') || `<span class="badge">${esc(s.stream)}</span>`}</td>
       <td><strong>${esc(s.name)}</strong></td>
       <td class="right"><button class="btn btn-sm btn-danger" data-delsub="${s.id}">Delete</button></td>
     </tr>`).join('') : `<tr><td colspan="4" class="empty">No subjects yet.</td></tr>`;
 }
 
-$('#subClass').addEventListener('change', () => fillSelect($('#subStream'), streamsForClass($('#subClass').value), ''));
+$('#subClass').addEventListener('change', () => fillSelect($('#subStream'), streamsForClass($('#subClass').value, true), ''));
 
 $('#addClassForm').addEventListener('submit', async e => {
   e.preventDefault();
+  clearAlert($('#classesAlert'));
   const class_name = $('#clsName').value.trim();
   const section = $('#clsSec').value.trim().toUpperCase();
-  const stream = $('#clsStream').value.trim();
+  let stream = $('#clsStream').value.trim();
   const roll_prefix = $('#clsPrefix').value.trim() || null;
-  if (!class_name || !section || !stream) return;
+  if (!class_name || !section) return showAlert($('#classesAlert'), 'error', 'Class Name and Section are required.');
+  if (!stream) {
+    if (isBelow11th(class_name)) stream = 'General';
+    else return showAlert($('#classesAlert'), 'error', 'Please enter a Stream for class 11th and above (e.g. Science, Commerce, Arts).');
+  }
   const btn = $('#addClassBtn'); setBusy(btn, true, 'Adding…');
   const { error } = await sb.from('classes').insert({ class_name, section, stream, roll_prefix });
   setBusy(btn, false);
@@ -1119,6 +1185,7 @@ $('#addClassForm').addEventListener('submit', async e => {
 
 $('#addSubjectForm').addEventListener('submit', async e => {
   e.preventDefault();
+  clearAlert($('#classesAlert'));
   const class_name = $('#subClass').value;
   const stream = $('#subStream').value;
   const name = $('#subName').value.trim();
@@ -1128,7 +1195,7 @@ $('#addSubjectForm').addEventListener('submit', async e => {
   setBusy(btn, false);
   if (error) return showAlert($('#classesAlert'), 'error', esc(friendlyError(error)));
   $('#subName').value = '';
-  toast('Subject added', 'success');
+  toast(stream.toLowerCase() === 'optional' ? `Optional subject "${name}" added` : 'Subject added', 'success');
   await loadClassesAndSubjects();
 });
 
@@ -1150,7 +1217,7 @@ $('#subjectsBody').addEventListener('click', async e => {
 });
 
 /* =====================================================================
-   STUDENTS (FULL CRUD + PASSWORD RESET + CSV IMPORT)
+   STUDENTS (FULL CRUD + OPTIONAL SUBJECT + PASSWORD RESET + CSV IMPORT)
    ===================================================================== */
 async function loadStudents() {
   clearAlert($('#studentsAlert'));
@@ -1163,18 +1230,20 @@ async function loadStudents() {
 function renderStudents() {
   const cls = $('#stuFilterClass').value;
   const st = $('#stuFilterStream').value;
+  const opt = $('#stuFilterOptional').value.trim().toLowerCase();
   const reg = $('#stuFilterReg').value;
   const term = $('#stuSearch').value.trim().toLowerCase();
   const list = state.students.filter(s =>
     (!cls || s.class_name === cls) &&
     (!st || s.stream === st) &&
+    (!opt || String(s.optional_subject || '').trim().toLowerCase() === opt) &&
     (!reg || (reg === 'yes' ? s.is_registered : !s.is_registered)) &&
-    (!term || s.roll_number.toLowerCase().includes(term) || (s.scholar_no || '').toLowerCase().includes(term) || (s.student_name || '').toLowerCase().includes(term))
+    (!term || s.roll_number.toLowerCase().includes(term) || (s.scholar_no || '').toLowerCase().includes(term) || (s.student_name || '').toLowerCase().includes(term) || (s.optional_subject || '').toLowerCase().includes(term))
   );
   $('#studentsCount').textContent = `${list.length} shown · ${state.students.length} total`;
   const body = $('#studentsBody');
   if (!list.length) {
-    body.innerHTML = `<tr><td colspan="7"><div class="empty"><h3>No students found</h3><p>Add students manually or import a CSV file.</p></div></td></tr>`;
+    body.innerHTML = `<tr><td colspan="8"><div class="empty"><h3>No students found</h3><p>Add students manually or import a CSV file.</p></div></td></tr>`;
     return;
   }
   body.innerHTML = list.map(s => `
@@ -1182,8 +1251,9 @@ function renderStudents() {
       <td class="mono"><strong>${esc(s.roll_number)}</strong></td>
       <td class="mono muted">${esc(s.scholar_no || '—')}</td>
       <td>${esc(s.student_name || '—')}</td>
-      <td>${esc(s.class_name || '12th')} - ${esc(s.section || 'A')}</td>
-      <td><span class="badge">${esc(s.stream)}</span></td>
+      <td>${esc(s.class_name || '')} - ${esc(s.section || '')}</td>
+      <td>${streamBadgeHtml(s.stream, s.class_name) || '<span class="muted">—</span>'}</td>
+      <td>${s.optional_subject ? `<span class="badge badge-purple">${esc(s.optional_subject)}</span>` : '<span class="muted">—</span>'}</td>
       <td>${s.is_registered ? '<span class="badge badge-green">Registered</span>' : '<span class="badge badge-amber">Not registered</span>'}</td>
       <td class="right" style="white-space:nowrap">
         <button class="btn btn-sm btn-amber" data-sact="pwd" data-id="${s.id}">Password</button>
@@ -1192,8 +1262,12 @@ function renderStudents() {
       </td>
     </tr>`).join('');
 }
-$('#stuFilterClass').addEventListener('change', () => { fillSelect($('#stuFilterStream'), streamsForClass($('#stuFilterClass').value), 'All streams'); renderStudents(); });
+$('#stuFilterClass').addEventListener('change', () => {
+  fillSelect($('#stuFilterStream'), streamsForClass($('#stuFilterClass').value, false), 'All streams');
+  renderStudents();
+});
 $('#stuFilterStream').addEventListener('change', renderStudents);
+$('#stuFilterOptional').addEventListener('change', renderStudents);
 $('#stuFilterReg').addEventListener('change', renderStudents);
 $('#stuSearch').addEventListener('input', renderStudents);
 
@@ -1201,11 +1275,19 @@ $('#stuSearch').addEventListener('input', renderStudents);
 let editingStudentId = null;
 function syncStudentModalSections(selectedSec) {
   const cls = $('#smClass').value;
+  const junior = isBelow11th(cls);
   const secs = state.classes.filter(c => c.class_name === cls);
-  $('#smSection').innerHTML = secs.map(c => `<option value="${esc(c.section)}" data-stream="${esc(c.stream)}">${esc(c.section)} (${esc(c.stream)})</option>`).join('');
+  $('#smSection').innerHTML = secs.map(c => {
+    const label = junior && c.stream && c.stream.toLowerCase() === 'general'
+      ? `${esc(c.section)}`
+      : `${esc(c.section)} (${esc(c.stream)})`;
+    return `<option value="${esc(c.section)}" data-stream="${esc(c.stream)}">${label}</option>`;
+  }).join('');
   if (selectedSec) $('#smSection').value = selectedSec;
   const opt = $('#smSection').selectedOptions[0];
-  $('#smStream').value = opt ? opt.dataset.stream : '';
+  $('#smStream').value = opt ? opt.dataset.stream : (junior ? 'General' : '');
+  $('#smStreamWrap').hidden = junior;
+  fillSelect($('#smOptional'), optionalSubjectsForClass(cls), 'None');
 }
 $('#smClass').addEventListener('change', () => syncStudentModalSections());
 $('#smSection').addEventListener('change', () => {
@@ -1223,6 +1305,12 @@ function openStudentModal(stu) {
   $('#smName').value = stu ? (stu.student_name || '') : '';
   if (stu) $('#smClass').value = stu.class_name;
   syncStudentModalSections(stu ? stu.section : null);
+  const optVal = stu ? (stu.optional_subject || '') : '';
+  if (optVal && !Array.from($('#smOptional').options).some(o => o.value === optVal)) {
+    const ex = document.createElement('option'); ex.value = optVal; ex.textContent = optVal;
+    $('#smOptional').appendChild(ex);
+  }
+  $('#smOptional').value = optVal;
   clearAlert($('#smAlert'));
   openModal('studentModal');
 }
@@ -1236,10 +1324,11 @@ $('#studentEditForm').addEventListener('submit', async e => {
   const student_name = $('#smName').value.trim();
   const class_name = $('#smClass').value;
   const section = $('#smSection').value;
-  const stream = $('#smStream').value;
+  const stream = $('#smStream').value || (isBelow11th(class_name) ? 'General' : '');
+  const optional_subject = $('#smOptional').value.trim() || null;
   if (!roll_number || !scholar_no || !student_name) return showAlert($('#smAlert'), 'error', 'Roll Number, Scholar Number, and Name are required.');
   const btn = $('#smSaveBtn'); setBusy(btn, true, 'Saving…');
-  const payload = { roll_number, scholar_no, student_name, class_name, section, stream };
+  const payload = { roll_number, scholar_no, student_name, class_name, section, stream, optional_subject };
   const res = editingStudentId
     ? await sb.from('students').update(payload).eq('id', editingStudentId)
     : await sb.from('students').insert(payload);
@@ -1297,7 +1386,7 @@ $('#pwdClearBtn').addEventListener('click', async () => {
   loadStudents();
 });
 
-/* CSV Import */
+/* CSV Import (supports optional 7th column optional_subject) */
 let csvRowsReady = [];
 const REQ_HEADERS = ['roll_number', 'scholar_no', 'student_name', 'class_name', 'section', 'stream'];
 
@@ -1345,6 +1434,8 @@ $('#csvFileInput').addEventListener('change', async e => {
 
   const idx = {};
   REQ_HEADERS.forEach(h => { idx[h] = headers.indexOf(h); });
+  const optIdx = headers.indexOf('optional_subject');
+
   const parsed = [];
   for (let i = 1; i < lines.length; i++) {
     const cols = parseCsvLine(lines[i]);
@@ -1354,13 +1445,14 @@ $('#csvFileInput').addEventListener('change', async e => {
       student_name: (cols[idx.student_name] || '').trim(),
       class_name: (cols[idx.class_name] || '').trim(),
       section: (cols[idx.section] || '').trim().toUpperCase(),
-      stream: (cols[idx.stream] || '').trim()
+      stream: (cols[idx.stream] || '').trim() || (isBelow11th(cols[idx.class_name]) ? 'General' : ''),
+      optional_subject: optIdx >= 0 ? ((cols[optIdx] || '').trim() || null) : null
     };
     if (row.roll_number && row.scholar_no && row.student_name && row.class_name && row.section && row.stream) {
       parsed.push(row);
     }
   }
-  if (!parsed.length) return showAlert($('#csvAlert'), 'error', 'No valid student rows found. Make sure all 6 columns are filled.');
+  if (!parsed.length) return showAlert($('#csvAlert'), 'error', 'No valid student rows found.');
 
   csvRowsReady = parsed;
   $('#csvPreviewCount').textContent = `${parsed.length} valid students ready to import`;
@@ -1372,7 +1464,8 @@ $('#csvFileInput').addEventListener('change', async e => {
       <td>${esc(r.class_name)}</td>
       <td>${esc(r.section)}</td>
       <td>${esc(r.stream)}</td>
-    </tr>`).join('') + (parsed.length > 50 ? `<tr><td colspan="6" class="muted">…and ${parsed.length - 50} more rows</td></tr>` : '');
+      <td>${esc(r.optional_subject || '—')}</td>
+    </tr>`).join('') + (parsed.length > 50 ? `<tr><td colspan="7" class="muted">…and ${parsed.length - 50} more rows</td></tr>` : '');
   $('#csvPreviewWrap').hidden = false;
   $('#csvSaveBtn').disabled = false;
 });
@@ -1381,7 +1474,6 @@ $('#csvSaveBtn').addEventListener('click', async () => {
   if (!csvRowsReady.length) return;
   const btn = $('#csvSaveBtn'); setBusy(btn, true, 'Importing…');
   try {
-    // Auto-create any missing classes/sections
     const classPairs = new Map();
     csvRowsReady.forEach(r => classPairs.set(`${r.class_name}|${r.section}`, { class_name: r.class_name, section: r.section, stream: r.stream }));
     await sb.from('classes').upsert(Array.from(classPairs.values()), { onConflict: 'class_name,section', ignoreDuplicates: true });
@@ -1407,7 +1499,7 @@ async function loadQuizzes() {
   if (error) return showAlert($('#testsAlert'), 'error', esc(friendlyError(error)));
   state.quizzes = (data || []).map(q => ({
     ...q,
-    class_name: q.class_name || '12th',
+    class_name: q.class_name || '',
     qCount: (q.questions && q.questions[0] && q.questions[0].count) || 0,
     sCount: (q.submissions && q.submissions[0] && q.submissions[0].count) || 0
   }));
@@ -1436,11 +1528,16 @@ function renderQuizzes() {
   if (!list.length) { box.innerHTML = `<div class="empty"><h3>No tests found</h3><p>Click "+ New test" to create one.</p></div>`; return; }
   box.innerHTML = list.map(q => {
     const s = quizStatus(q);
+    const metaParts = [esc(q.class_name)];
+    if (!(isBelow11th(q.class_name) && String(q.stream || '').toLowerCase() === 'general') && q.stream) {
+      metaParts.push(esc(q.stream));
+    }
+    metaParts.push(esc(q.subject));
     return `<div class="row-item">
       <div class="ri-main">
-        <div class="ri-title">${esc(q.title)} <span class="badge badge-dot ${s.cls}">${s.label}</span></div>
+        <div class="ri-title">${esc(q.title)} <span class="badge badge-dot ${s.cls}">${s.label}</span> ${streamBadgeHtml(q.stream, q.class_name)}</div>
         <div class="ri-meta">
-          <span>${esc(q.class_name)} · ${esc(q.stream)} · ${esc(q.subject)}</span>
+          <span>${metaParts.join(' · ')}</span>
           <span>${plural(q.qCount, 'question')}</span>
           <span>${q.duration_minutes ? q.duration_minutes + ' min' : 'No time limit'}</span>
           <span>${plural(q.sCount, 'submission')}</span>
@@ -1457,7 +1554,7 @@ function renderQuizzes() {
   }).join('');
 }
 $('#testFilterClass').addEventListener('change', () => {
-  fillSelect($('#testFilterStream'), streamsForClass($('#testFilterClass').value), 'All streams');
+  fillSelect($('#testFilterStream'), streamsForClass($('#testFilterClass').value, true), 'All types / streams');
   fillSelect($('#testFilterSubject'), subjectsFor($('#testFilterClass').value, $('#testFilterStream').value), 'All subjects');
   renderQuizzes();
 });
@@ -1484,15 +1581,31 @@ $('#testsList').addEventListener('click', e => {
 });
 
 let editingQuizId = null;
+function updateOptionalHint() {
+  const st = String($('#tmStream').value || '').trim().toLowerCase();
+  $('#tmOptionalHint').hidden = st !== 'optional';
+}
 function syncTestModalStreams(selStream, selSub) {
   const cls = $('#tmClass').value;
-  fillSelect($('#tmStream'), streamsForClass(cls), '');
-  if (selStream) $('#tmStream').value = selStream;
+  fillSelect($('#tmStream'), streamsForClass(cls, true), '');
+  if (selStream && Array.from($('#tmStream').options).some(o => o.value === selStream)) {
+    $('#tmStream').value = selStream;
+  }
   fillSelect($('#tmSubject'), subjectsFor(cls, $('#tmStream').value), '');
-  if (selSub) $('#tmSubject').value = selSub;
+  if (selSub) {
+    if (!Array.from($('#tmSubject').options).some(o => o.value === selSub)) {
+      const ex = document.createElement('option'); ex.value = selSub; ex.textContent = selSub;
+      $('#tmSubject').appendChild(ex);
+    }
+    $('#tmSubject').value = selSub;
+  }
+  updateOptionalHint();
 }
 $('#tmClass').addEventListener('change', () => syncTestModalStreams());
-$('#tmStream').addEventListener('change', () => fillSelect($('#tmSubject'), subjectsFor($('#tmClass').value, $('#tmStream').value), ''));
+$('#tmStream').addEventListener('change', () => {
+  fillSelect($('#tmSubject'), subjectsFor($('#tmClass').value, $('#tmStream').value), '');
+  updateOptionalHint();
+});
 $$('input[name="validity"]').forEach(r => r.addEventListener('change', () => { $('#tmDeadlineWrap').hidden = $('input[name="validity"]:checked').value !== 'deadline'; }));
 $$('#tmDeadlineWrap [data-days]').forEach(b => b.addEventListener('click', () => { $('#tmDeadline').value = toLocalInput(new Date(Date.now() + Number(b.dataset.days) * 86400000)); }));
 
@@ -1515,10 +1628,24 @@ function openTestModal(quiz) {
 $('#newTestBtn').addEventListener('click', () => openTestModal(null));
 $('#testForm').addEventListener('submit', async e => {
   e.preventDefault();
+  const class_name = $('#tmClass').value;
+  let stream = $('#tmStream').value;
+  const subject = $('#tmSubject').value;
+
+  // Auto-enforce stream = 'Optional' if this subject is configured as Optional
+  const matchedSub = state.subjects.find(s =>
+    s.class_name === class_name &&
+    String(s.name || '').trim().toLowerCase() === String(subject || '').trim().toLowerCase()
+  );
+  if (matchedSub && String(matchedSub.stream || '').trim().toLowerCase() === 'optional') {
+    stream = 'Optional';
+  }
+  if (!stream && isBelow11th(class_name)) stream = 'General';
+
   const payload = {
-    class_name: $('#tmClass').value,
-    stream: $('#tmStream').value,
-    subject: $('#tmSubject').value,
+    class_name,
+    stream,
+    subject,
     title: $('#tmTitle').value.trim(),
     duration_minutes: $('#tmDuration').value ? Number($('#tmDuration').value) : null,
     expires_at: $('input[name="validity"]:checked').value === 'deadline' && $('#tmDeadline').value ? new Date($('#tmDeadline').value).toISOString() : null
@@ -1547,8 +1674,13 @@ function openBuilder(quizId) {
 function renderBuilderHeader() {
   const q = state.currentQuiz; if (!q) return;
   const s = quizStatus(q);
-  $('#builderHeader').innerHTML = `<div class="ri-title" style="font-size:17px">${esc(q.title)} <span class="badge badge-dot ${s.cls}">${s.label}</span></div>
-    <div class="ri-meta"><span>${esc(q.class_name)} · ${esc(q.stream)} · ${esc(q.subject)}</span><span>${plural(q.qCount, 'question')}</span></div>`;
+  const metaParts = [esc(q.class_name)];
+  if (!(isBelow11th(q.class_name) && String(q.stream || '').toLowerCase() === 'general') && q.stream) {
+    metaParts.push(esc(q.stream));
+  }
+  metaParts.push(esc(q.subject));
+  $('#builderHeader').innerHTML = `<div class="ri-title" style="font-size:17px">${esc(q.title)} <span class="badge badge-dot ${s.cls}">${s.label}</span> ${streamBadgeHtml(q.stream, q.class_name)}</div>
+    <div class="ri-meta"><span>${metaParts.join(' · ')}</span><span>${plural(q.qCount, 'question')}</span></div>`;
 }
 $('#builderBack').addEventListener('click', () => { state.currentQuiz = null; $('#builderView').hidden = true; $('#testsListView').hidden = false; renderQuizzes(); });
 $('#builderEdit').addEventListener('click', () => state.currentQuiz && openTestModal(state.currentQuiz));
@@ -1715,11 +1847,14 @@ $('#impSaveAllBtn').addEventListener('click', async () => {
 });
 
 /* =====================================================================
-   RESULTS
+   RESULTS (CROSS-STREAM AWARE FOR OPTIONAL & COMMON TESTS)
    ===================================================================== */
 function populateResultsQuizSelect() {
   const sel = $('#resQuiz');
-  sel.innerHTML = `<option value="">Select a test…</option>` + state.quizzes.map(q => `<option value="${q.id}">${esc(q.class_name)} ${esc(q.stream)} — ${esc(q.subject)}: ${esc(q.title)} (${q.sCount})</option>`).join('');
+  sel.innerHTML = `<option value="">Select a test…</option>` + state.quizzes.map(q => {
+    const tag = String(q.stream || '').toLowerCase() === 'optional' ? ' [Optional]' : (String(q.stream || '').toLowerCase() === 'common' ? ' [Common]' : (isBelow11th(q.class_name) ? '' : ` ${q.stream}`));
+    return `<option value="${q.id}">${esc(q.class_name)}${esc(tag)} — ${esc(q.subject)}: ${esc(q.title)} (${q.sCount})</option>`;
+  }).join('');
   sel.value = state.resultsQuizId;
 }
 $('#resQuiz').addEventListener('change', e => { state.resultsQuizId = e.target.value; loadResults(); });
@@ -1741,9 +1876,12 @@ function renderResults() {
   if (!quiz) { $('#resStats').hidden = true; $('#resBody').innerHTML = `<tr><td colspan="7" class="empty">Select a test above.</td></tr>`; return; }
   const pcts = state.results.map(r => pct(r.score, r.total_questions));
   const avg = state.results.length ? (pcts.reduce((a, b) => a + b, 0) / state.results.length).toFixed(1) + '%' : '—';
+  const streamLabel = String(quiz.stream || '').toLowerCase() === 'optional'
+    ? 'Optional (All)'
+    : (String(quiz.stream || '').toLowerCase() === 'common' ? 'Common (All)' : (isBelow11th(quiz.class_name) ? 'General' : quiz.stream));
   $('#resStats').hidden = false;
-  $('#resStats').innerHTML = [['Submissions', state.results.length], ['Average', avg], ['Questions', quiz.qCount], ['Class', quiz.class_name], ['Stream', quiz.stream]]
-    .map(([l, v]) => `<div class="card stat"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`).join('');
+  $('#resStats').innerHTML = [['Submissions', state.results.length], ['Average', avg], ['Questions', quiz.qCount], ['Class', quiz.class_name], ['Type / Stream', streamLabel]]
+    .map(([l, v]) => `<div class="card stat"><div class="stat-label">${l}</div><div class="stat-value">${esc(v)}</div></div>`).join('');
   const term = $('#resSearch').value.trim().toLowerCase();
   const mode = $('#resSort').value;
   let list = state.results.filter(r => !term || r.roll_number.toLowerCase().includes(term) || (r.student_name || '').toLowerCase().includes(term));
